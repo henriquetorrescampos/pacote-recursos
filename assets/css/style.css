@@ -259,6 +259,9 @@ a { color: inherit; }
 }
 /* Higiene masculino: os selos ficam na borda direita, então o corte fica mais à esquerda */
 .tool__media--right img { object-position: 70% center; }
+/* Imagem inteira (sem corte), mantendo os cantos arredondados */
+.tool__media--full { aspect-ratio: auto; }
+.tool__media--full img { height: auto; object-fit: contain; }
 .tool__name {
   font-family: 'Poppins', var(--font-body);
   font-weight: 400;
