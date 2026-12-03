@@ -134,7 +134,8 @@
               "availableLanguage": "Portuguese"
             },
             "url": "https://recursosterapeuticos.com.br/",
-            "logo": "https://recursosterapeuticos.com.br/assets/img/logo-lapidando.jpg"
+            "logo": "https://recursosterapeuticos.com.br/assets/img/logo-lapidando.jpg",
+            "sameAs": ["https://www.instagram.com/lapidar.educacao/"]
           },
           {
             "@type": "WebSite",
@@ -218,7 +219,6 @@
                 "applicableCountry": "BR",
                 "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
                 "merchantReturnDays": 7,
-                "returnMethod": "https://schema.org/ReturnByMail",
                 "returnFees": "https://schema.org/FreeReturn",
                 "refundType": "https://schema.org/FullRefund"
               }
@@ -298,11 +298,20 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fontes locais (assets/fonts): as do topo da página carregam primeiro -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/poppins-700-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/poppins-400-latin.woff2"
+      crossorigin
     />
     <link
       rel="preload"
@@ -311,7 +320,7 @@
       type="image/webp"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=20" />
+    <link rel="stylesheet" href="assets/css/style.css?v=21" />
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
