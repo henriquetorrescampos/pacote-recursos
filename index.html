@@ -1,6 +1,24 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Imagem principal (LCP): pedida logo no início para aparecer mais rápido -->
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/super-combo-600.webp"
+      imagesrcset="
+        assets/img/super-combo-480.webp   480w,
+        assets/img/super-combo-600.webp   600w,
+        assets/img/super-combo-720.webp   720w,
+        assets/img/super-combo-1000.webp 1000w,
+        assets/img/super-combo.webp      1400w
+      "
+      imagesizes="(min-width: 721px) 616px, 328px"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <!-- Google Tag Manager (carregamento adiado)
          O GTM (GA4 + Pixel da Meta) pesa ~190 KB e ~580 KB de JS para processar.
          Ele só carrega na primeira interação (toque, rolagem, clique, tecla)
@@ -33,8 +51,6 @@
       })(window, document, "dataLayer", "GTM-K845HDH4");
     </script>
     <!-- End Google Tag Manager -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- ===================== SEO =====================
        Domínio oficial: https://recursosterapeuticos.com.br
@@ -132,189 +148,6 @@
   </script>
   -->
 
-    <!-- Dados estruturados (Schema.org) para o Google
-       Mantenha "price" igual ao preço exibido na página (CONFIG em main.js). -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://recursosterapeuticos.com.br/#organization",
-            "name": "Lapidar Educação",
-            "legalName": "LAPIDAR CLINICA MULTIDISCIPLINAR",
-            "taxID": "63.632.994/0001-89",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+55-62-99434-1892",
-              "contactType": "customer service",
-              "areaServed": "BR",
-              "availableLanguage": "Portuguese"
-            },
-            "url": "https://recursosterapeuticos.com.br/",
-            "logo": "https://recursosterapeuticos.com.br/assets/img/logo-lapidando.jpg",
-            "sameAs": ["https://www.instagram.com/lapidar.educacao/"]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://recursosterapeuticos.com.br/#website",
-            "url": "https://recursosterapeuticos.com.br/",
-            "name": "Lapidando Emoções",
-            "inLanguage": "pt-BR",
-            "publisher": {
-              "@id": "https://recursosterapeuticos.com.br/#organization"
-            }
-          },
-          {
-            "@type": "WebPage",
-            "@id": "https://recursosterapeuticos.com.br/#webpage",
-            "url": "https://recursosterapeuticos.com.br/",
-            "name": "Kit de Recursos Terapêuticos: Emoções, TDAH e Autismo",
-            "description": "Recursos terapêuticos em PDF para imprimir: jogos das emoções, semáforo do autocontrole (TDAH) e rotinas visuais de higiene para crianças autistas.",
-            "datePublished": "2026-11-08",
-            "dateModified": "2026-11-08",
-            "isPartOf": {
-              "@id": "https://recursosterapeuticos.com.br/#website"
-            },
-            "about": { "@id": "https://recursosterapeuticos.com.br/#product" },
-            "primaryImageOfPage": "https://recursosterapeuticos.com.br/assets/img/super-combo.jpg",
-            "inLanguage": "pt-BR"
-          },
-          {
-            "@type": "Product",
-            "@id": "https://recursosterapeuticos.com.br/#product",
-            "name": "Super Combo Lapidando Emoções: Recursos Terapêuticos para Imprimir",
-            "description": "Kit digital em PDF com Jogo das Expressões, Tapa Certo das Emoções, Semáforo das Emoções (autocontrole/TDAH) e Meu Mundinho da Higiene masculino e feminino (12 atividades de velcro), mais bônus de 100 atividades para colorir.",
-            "image": [
-              "https://recursosterapeuticos.com.br/assets/img/super-combo.jpg",
-              "https://recursosterapeuticos.com.br/assets/img/expressoes-card.jpg",
-              "https://recursosterapeuticos.com.br/assets/img/semaforo-card.jpg"
-            ],
-            "sku": "LAPIDAR-COMBO-EMOCOES",
-            "brand": { "@type": "Brand", "name": "Lapidar" },
-            "category": "Material pedagógico e terapêutico digital",
-            "offers": {
-              "@type": "Offer",
-              "url": "https://recursosterapeuticos.com.br/#oferta",
-              "priceCurrency": "BRL",
-              "price": "27.90",
-              "validFrom": "2026-11-08",
-              "priceValidUntil": "2027-12-31",
-              "availability": "https://schema.org/InStock",
-              "itemCondition": "https://schema.org/NewCondition",
-              "seller": {
-                "@id": "https://recursosterapeuticos.com.br/#organization"
-              },
-              "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": {
-                  "@type": "MonetaryAmount",
-                  "value": "0",
-                  "currency": "BRL"
-                },
-                "shippingDestination": {
-                  "@type": "DefinedRegion",
-                  "addressCountry": "BR"
-                },
-                "deliveryTime": {
-                  "@type": "ShippingDeliveryTime",
-                  "handlingTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 0,
-                    "maxValue": 0,
-                    "unitCode": "DAY"
-                  },
-                  "transitTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 0,
-                    "maxValue": 0,
-                    "unitCode": "DAY"
-                  }
-                }
-              },
-              "hasMerchantReturnPolicy": {
-                "@type": "MerchantReturnPolicy",
-                "applicableCountry": "BR",
-                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                "merchantReturnDays": 7,
-                "returnFees": "https://schema.org/FreeReturn",
-                "refundType": "https://schema.org/FullRefund"
-              }
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://recursosterapeuticos.com.br/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Como vou receber o material?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Assim que o pagamento for confirmado, você recebe no e-mail cadastrado o link de acesso aos arquivos em PDF. No Pix e no cartão a liberação é imediata."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "O material é físico ou digital?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "É 100% digital (PDF). Você imprime em casa, na papelaria ou na gráfica, quantas vezes precisar."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Qual papel devo usar para imprimir?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Recomendamos papel couchê 180g para mais durabilidade, mas também funciona em folha A4 comum. Plastificar deixa o material mais resistente para uso terapêutico e escolar."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Por quanto tempo terei acesso?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "O acesso é vitalício. Você baixa os arquivos e eles ficam com você para sempre."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Serve para crianças com autismo (TEA) ou TDAH?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Sim! As rotinas visuais de higiene foram pensadas para crianças autistas, e o Semáforo das Emoções trabalha a impulsividade, muito presente no TDAH."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Posso usar nos atendimentos profissionais?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Sim. O kit é ideal para psicólogos, terapeutas ocupacionais, fonoaudiólogos, psicopedagogos, ATs e professores, em atendimentos individuais ou em grupo."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Não tenho experiência. Vou conseguir aplicar?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Com certeza! Os materiais são visuais e intuitivos, feitos para serem fáceis de usar por famílias e profissionais."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "E se eu não gostar?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Você tem 7 dias de garantia. É só enviar um e-mail e devolvemos 100% do valor."
-                }
-              }
-            ]
-          }
-        ]
-      }
-    </script>
 
     <!-- Fontes locais (assets/fonts): as do topo da página carregam primeiro -->
     <link
@@ -337,20 +170,6 @@
       type="font/woff2"
       href="assets/fonts/nunito-latin.woff2"
       crossorigin
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="assets/img/super-combo-720.webp"
-      imagesrcset="
-        assets/img/super-combo-480.webp   480w,
-        assets/img/super-combo-720.webp   720w,
-        assets/img/super-combo-1000.webp 1000w,
-        assets/img/super-combo.webp      1400w
-      "
-      imagesizes="(min-width: 721px) 616px, 328px"
-      type="image/webp"
-      fetchpriority="high"
     />
     <!-- CSS embutido no HTML: evita um download que bloqueava a renderização.
          Para editar o visual, altere este bloco <style>. -->
@@ -481,7 +300,9 @@ a { color: inherit; }
   box-shadow: 0 8px 0 #0f7a36, 0 14px 30px rgba(22, 163, 74, .35);
 }
 .btn--sm { width: auto; font-size: 16px; padding: 12px 22px; box-shadow: 0 4px 0 #0f7a36; }
-.btn--pulse { animation: pulse 2.2s infinite; }
+/* animações contínuas só começam após a 1ª interação (classe .anim no <html>, ver main.js):
+   assim a tela "termina de carregar" mais cedo para o Google (Speed Index) */
+.anim .btn--pulse { animation: pulse 2.2s infinite; }
 
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
@@ -558,8 +379,8 @@ a { color: inherit; }
 .scroll-hint {
   font-family: 'Poppins', var(--font-body);
   margin-top: 14px; color: #5b5f6e; font-size: 16px;
-  animation: bounce 2s infinite;
 }
+.anim .scroll-hint { animation: bounce 2s infinite; }
 @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
 @media (min-width: 721px) {
@@ -902,8 +723,9 @@ a { color: inherit; }
 .whatsapp-float:hover { transform: scale(1.1); }
 .whatsapp-float::before {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
-  background: #25d366; z-index: -1; animation: wa-ping 2s infinite;
+  background: #25d366; z-index: -1; opacity: 0;
 }
+.anim .whatsapp-float::before { animation: wa-ping 2s infinite; }
 @keyframes wa-ping {
   0% { transform: scale(1); opacity: .6; }
   100% { transform: scale(1.6); opacity: 0; }
@@ -916,7 +738,7 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .btn--pulse, .scroll-hint, .whatsapp-float::before { animation: none; }
+  .anim .btn--pulse, .anim .scroll-hint, .anim .whatsapp-float::before { animation: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -994,9 +816,10 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
 
         <div class="hero__media">
           <img
-            src="assets/img/super-combo-720.webp"
+            src="assets/img/super-combo-600.webp"
             srcset="
               assets/img/super-combo-480.webp   480w,
+              assets/img/super-combo-600.webp   600w,
               assets/img/super-combo-720.webp   720w,
               assets/img/super-combo-1000.webp 1000w,
               assets/img/super-combo.webp      1400w
@@ -1043,9 +866,10 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
               <img
                 width="826"
                 height="900"
-                src="assets/img/expressoes-card-680.webp"
+                src="assets/img/expressoes-card-600.webp"
                 srcset="
                   assets/img/expressoes-card-400.webp 400w,
+                  assets/img/expressoes-card-600.webp 600w,
                   assets/img/expressoes-card-680.webp 680w
                 "
                 sizes="340px"
@@ -1068,9 +892,10 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
               <img
                 width="900"
                 height="895"
-                src="assets/img/tapa-certo-card-680.webp"
+                src="assets/img/tapa-certo-card-600.webp"
                 srcset="
                   assets/img/tapa-certo-card-400.webp 400w,
+                  assets/img/tapa-certo-card-600.webp 600w,
                   assets/img/tapa-certo-card-680.webp 680w
                 "
                 sizes="340px"
@@ -1094,9 +919,10 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
               <img
                 width="897"
                 height="900"
-                src="assets/img/semaforo-card-680.webp"
+                src="assets/img/semaforo-card-600.webp"
                 srcset="
                   assets/img/semaforo-card-400.webp 400w,
+                  assets/img/semaforo-card-600.webp 600w,
                   assets/img/semaforo-card-680.webp 680w
                 "
                 sizes="340px"
@@ -1119,9 +945,10 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
               <img
                 width="900"
                 height="821"
-                src="assets/img/higiene-masculino-680.webp"
+                src="assets/img/higiene-masculino-600.webp"
                 srcset="
                   assets/img/higiene-masculino-400.webp 400w,
+                  assets/img/higiene-masculino-600.webp 600w,
                   assets/img/higiene-masculino-680.webp 680w
                 "
                 sizes="340px"
@@ -1144,9 +971,10 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
               <img
                 width="900"
                 height="900"
-                src="assets/img/higiene-passo-rosa-680.webp"
+                src="assets/img/higiene-passo-rosa-600.webp"
                 srcset="
                   assets/img/higiene-passo-rosa-400.webp 400w,
+                  assets/img/higiene-passo-rosa-600.webp 600w,
                   assets/img/higiene-passo-rosa-680.webp 680w
                 "
                 sizes="340px"
@@ -1314,9 +1142,10 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
             <img
                 width="1400"
                 height="933"
-                src="assets/img/super-combo-720.webp"
+                src="assets/img/super-combo-600.webp"
                 srcset="
                   assets/img/super-combo-480.webp   480w,
+                  assets/img/super-combo-600.webp   600w,
                   assets/img/super-combo-720.webp   720w,
                   assets/img/super-combo-1000.webp 1000w,
                   assets/img/super-combo.webp      1400w
@@ -1602,6 +1431,191 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
       </svg>
     </a>
 
-    <script src="assets/js/main.js?v=8"></script>
+    <!-- Dados estruturados (Schema.org) para o Google.
+       Ficam no fim da página para o topo do site carregar primeiro; o Google lê normalmente aqui.
+       Mantenha "price" igual ao preço exibido na página (CONFIG em main.js). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://recursosterapeuticos.com.br/#organization",
+            "name": "Lapidar Educação",
+            "legalName": "LAPIDAR CLINICA MULTIDISCIPLINAR",
+            "taxID": "63.632.994/0001-89",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+55-62-99434-1892",
+              "contactType": "customer service",
+              "areaServed": "BR",
+              "availableLanguage": "Portuguese"
+            },
+            "url": "https://recursosterapeuticos.com.br/",
+            "logo": "https://recursosterapeuticos.com.br/assets/img/logo-lapidando.jpg",
+            "sameAs": ["https://www.instagram.com/lapidar.educacao/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://recursosterapeuticos.com.br/#website",
+            "url": "https://recursosterapeuticos.com.br/",
+            "name": "Lapidando Emoções",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://recursosterapeuticos.com.br/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://recursosterapeuticos.com.br/#webpage",
+            "url": "https://recursosterapeuticos.com.br/",
+            "name": "Kit de Recursos Terapêuticos: Emoções, TDAH e Autismo",
+            "description": "Recursos terapêuticos em PDF para imprimir: jogos das emoções, semáforo do autocontrole (TDAH) e rotinas visuais de higiene para crianças autistas.",
+            "datePublished": "2026-11-08",
+            "dateModified": "2026-11-08",
+            "isPartOf": {
+              "@id": "https://recursosterapeuticos.com.br/#website"
+            },
+            "about": { "@id": "https://recursosterapeuticos.com.br/#product" },
+            "primaryImageOfPage": "https://recursosterapeuticos.com.br/assets/img/super-combo.jpg",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://recursosterapeuticos.com.br/#product",
+            "name": "Super Combo Lapidando Emoções: Recursos Terapêuticos para Imprimir",
+            "description": "Kit digital em PDF com Jogo das Expressões, Tapa Certo das Emoções, Semáforo das Emoções (autocontrole/TDAH) e Meu Mundinho da Higiene masculino e feminino (12 atividades de velcro), mais bônus de 100 atividades para colorir.",
+            "image": [
+              "https://recursosterapeuticos.com.br/assets/img/super-combo.jpg",
+              "https://recursosterapeuticos.com.br/assets/img/expressoes-card.jpg",
+              "https://recursosterapeuticos.com.br/assets/img/semaforo-card.jpg"
+            ],
+            "sku": "LAPIDAR-COMBO-EMOCOES",
+            "brand": { "@type": "Brand", "name": "Lapidar" },
+            "category": "Material pedagógico e terapêutico digital",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://recursosterapeuticos.com.br/#oferta",
+              "priceCurrency": "BRL",
+              "price": "27.90",
+              "validFrom": "2026-11-08",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "seller": {
+                "@id": "https://recursosterapeuticos.com.br/#organization"
+              },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "BRL"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "BR"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 0,
+                    "maxValue": 0,
+                    "unitCode": "DAY"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 0,
+                    "maxValue": 0,
+                    "unitCode": "DAY"
+                  }
+                }
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "BR",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 7,
+                "returnFees": "https://schema.org/FreeReturn",
+                "refundType": "https://schema.org/FullRefund"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://recursosterapeuticos.com.br/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como vou receber o material?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Assim que o pagamento for confirmado, você recebe no e-mail cadastrado o link de acesso aos arquivos em PDF. No Pix e no cartão a liberação é imediata."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O material é físico ou digital?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "É 100% digital (PDF). Você imprime em casa, na papelaria ou na gráfica, quantas vezes precisar."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Qual papel devo usar para imprimir?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Recomendamos papel couchê 180g para mais durabilidade, mas também funciona em folha A4 comum. Plastificar deixa o material mais resistente para uso terapêutico e escolar."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Por quanto tempo terei acesso?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O acesso é vitalício. Você baixa os arquivos e eles ficam com você para sempre."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Serve para crianças com autismo (TEA) ou TDAH?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim! As rotinas visuais de higiene foram pensadas para crianças autistas, e o Semáforo das Emoções trabalha a impulsividade, muito presente no TDAH."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso usar nos atendimentos profissionais?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. O kit é ideal para psicólogos, terapeutas ocupacionais, fonoaudiólogos, psicopedagogos, ATs e professores, em atendimentos individuais ou em grupo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Não tenho experiência. Vou conseguir aplicar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Com certeza! Os materiais são visuais e intuitivos, feitos para serem fáceis de usar por famílias e profissionais."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "E se eu não gostar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Você tem 7 dias de garantia. É só enviar um e-mail e devolvemos 100% do valor."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="assets/js/main.js?v=9"></script>
   </body>
 </html>

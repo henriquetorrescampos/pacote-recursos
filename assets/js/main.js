@@ -17,6 +17,13 @@ document.querySelectorAll('[data-parcelas]').forEach(el => (el.textContent = CON
 document.querySelectorAll('[data-checkout]').forEach(el => (el.href = CONFIG.checkoutUrl));
 document.querySelectorAll('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
 
+/* ---------- Animações contínuas (botão pulsando, WhatsApp, "role a página") ----------
+   Só ligam na primeira interação (toque, rolagem, clique, tecla, mouse),
+   para não atrasar a medição de carregamento do Google (Speed Index). */
+['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove'].forEach(ev =>
+  window.addEventListener(ev, () => document.documentElement.classList.add('anim'), { passive: true, once: true })
+);
+
 /* ---------- Animação ao rolar ---------- */
 const revealEls = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
