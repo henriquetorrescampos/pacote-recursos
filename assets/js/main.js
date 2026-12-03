@@ -39,11 +39,14 @@ const hero = document.querySelector('.hero');
 const offer = document.querySelector('#oferta');
 let pastHero = false;
 let atOffer = false;
+// a barra fixa só existe no celular (mesmo breakpoint do CSS: max-width 720px).
+// matchMedia evita ler getComputedStyle, que forçava o navegador a recalcular o layout.
+const isMobile = window.matchMedia('(max-width: 720px)');
 const updateSticky = () => {
   const show = pastHero && !atOffer;
   sticky.classList.toggle('is-visible', show);
   // só empurra o WhatsApp para cima quando a barra está de fato visível (mobile)
-  document.body.classList.toggle('has-sticky', show && getComputedStyle(sticky).display !== 'none');
+  document.body.classList.toggle('has-sticky', show && isMobile.matches);
 };
 
 if ('IntersectionObserver' in window && sticky) {
