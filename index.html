@@ -22,7 +22,8 @@
     <!-- Google Tag Manager (carregamento adiado)
          O GTM (GA4 + Pixel da Meta) pesa ~190 KB e ~580 KB de JS para processar.
          Ele só carrega na primeira interação (toque, rolagem, clique, tecla)
-         ou 4 s depois que a página terminar de abrir, o que vier primeiro.
+         ou 10 s depois que a página terminar de abrir, o que vier primeiro
+         (no celular quase todo visitante toca ou rola a tela antes disso).
          Assim a imagem e o texto do topo aparecem antes. Eventos enviados ao
          dataLayer antes disso ficam na fila e são processados normalmente. -->
     <script>
@@ -46,7 +47,7 @@
           w.addEventListener(e, load, { passive: true, once: true });
         });
         w.addEventListener("load", function () {
-          setTimeout(load, 4000);
+          setTimeout(load, 10000);
         });
       })(window, document, "dataLayer", "GTM-K845HDH4");
     </script>
@@ -169,6 +170,13 @@
       as="font"
       type="font/woff2"
       href="assets/fonts/nunito-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/fredoka-latin.woff2"
       crossorigin
     />
     <!-- CSS embutido no HTML: evita um download que bloqueava a renderização.
@@ -1616,6 +1624,6 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
       }
     </script>
 
-    <script src="assets/js/main.js?v=9"></script>
+    <script src="assets/js/main.js?v=10" defer></script>
   </body>
 </html>
