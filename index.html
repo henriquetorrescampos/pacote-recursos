@@ -149,7 +149,6 @@
   </script>
   -->
 
-
     <!-- Fontes locais (assets/fonts): as do topo da página carregam primeiro -->
     <link
       rel="preload"
@@ -175,597 +174,1180 @@
     <!-- CSS embutido no HTML: evita um download que bloqueava a renderização.
          Para editar o visual, altere este bloco <style>. -->
     <style>
-/* =========================================================
+      /* =========================================================
    Lapidando Emoções · Landing Page
    ========================================================= */
 
-/* ---------- Fontes hospedadas no próprio site (antes: Google Fonts) ----------
+      /* ---------- Fontes hospedadas no próprio site (antes: Google Fonts) ----------
    Só o subconjunto "latin", que cobre todo o português (ã, ç, é…).
    Fredoka e Nunito são fontes variáveis: um arquivo serve todos os pesos. */
-@font-face {
-  font-family: 'Fredoka';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('assets/fonts/fredoka-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Nunito';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('assets/fonts/nunito-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('assets/fonts/poppins-400-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('assets/fonts/poppins-700-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+      @font-face {
+        font-family: "Fredoka";
+        font-style: normal;
+        font-weight: 500 700;
+        font-display: swap;
+        src: url("assets/fonts/fredoka-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Nunito";
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url("assets/fonts/nunito-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Poppins";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/poppins-400-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Poppins";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("assets/fonts/poppins-700-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
 
-:root {
-  --purple: #7b3fe4;
-  --purple-dark: #5a26b8;
-  --purple-soft: #f3edff;
-  --pink: #ec4899;
-  --yellow: #ffc83d;
-  --yellow-soft: #fff6d6;
-  --blue: #2f80ed;
-  --green: #22c55e;
-  --green-dark: #16a34a;
-  --orange: #fb923c;
-  --navy: #1e2a5a;
-  --text: #33384d;
-  --muted: #6b7083;
-  --white: #ffffff;
-  --bg-soft: #f8f6ff;
+      :root {
+        --purple: #7b3fe4;
+        --purple-dark: #5a26b8;
+        --purple-soft: #f3edff;
+        --pink: #ec4899;
+        --yellow: #ffc83d;
+        --yellow-soft: #fff6d6;
+        --blue: #2f80ed;
+        --green: #22c55e;
+        --green-dark: #16a34a;
+        --orange: #fb923c;
+        --navy: #1e2a5a;
+        --text: #33384d;
+        --muted: #6b7083;
+        --white: #ffffff;
+        --bg-soft: #f8f6ff;
 
-  --radius: 20px;
-  --radius-sm: 12px;
-  --shadow: 0 10px 30px rgba(60, 40, 120, .12);
-  --shadow-lg: 0 20px 50px rgba(60, 40, 120, .18);
+        --radius: 20px;
+        --radius-sm: 12px;
+        --shadow: 0 10px 30px rgba(60, 40, 120, 0.12);
+        --shadow-lg: 0 20px 50px rgba(60, 40, 120, 0.18);
 
-  --font-title: 'Fredoka', system-ui, sans-serif;
-  --font-body: 'Nunito', system-ui, sans-serif;
-}
+        --font-title: "Fredoka", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, sans-serif;
+      }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-html { scroll-behavior: smooth; }
+      html {
+        scroll-behavior: smooth;
+      }
 
-body {
-  font-family: var(--font-body);
-  color: var(--text);
-  background: var(--white);
-  line-height: 1.6;
-  font-size: 17px;
-  overflow-x: hidden;
-}
+      body {
+        font-family: var(--font-body);
+        color: var(--text);
+        background: var(--white);
+        line-height: 1.6;
+        font-size: 17px;
+        overflow-x: hidden;
+      }
 
-img { max-width: 100%; display: block; height: auto; }
-a { color: inherit; }
+      img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+      }
+      a {
+        color: inherit;
+      }
 
-.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-.container--narrow { max-width: 780px; }
-.center { text-align: center; margin-top: 40px; }
+      .container {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .container--narrow {
+        max-width: 780px;
+      }
+      .center {
+        text-align: center;
+        margin-top: 40px;
+      }
 
-/* ---------- Topbar ---------- */
-.topbar {
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-  font-size: 18px;
-  padding: 12px 16px; line-height: 1.35;
-}
+      /* ---------- Topbar ---------- */
+      .topbar {
+        background: var(--navy);
+        color: var(--white);
+        text-align: center;
+        font-size: 18px;
+        padding: 12px 16px;
+        line-height: 1.35;
+      }
 
-/* ---------- Botões ---------- */
-.btn {
-  display: inline-block;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: .3px;
-  text-decoration: none;
-  text-align: center;
-  padding: 18px 36px;
-  border-radius: 999px;
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s;
-  cursor: pointer;
-  border: 0;
-  max-width: 100%;
-}
-.btn:hover { transform: translateY(-3px); filter: brightness(1.05); }
-.btn--primary {
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
-  color: var(--white);
-  box-shadow: 0 8px 0 #0f7a36, 0 14px 30px rgba(22, 163, 74, .35);
-}
-.btn--primary:active { transform: translateY(4px); box-shadow: 0 4px 0 #0f7a36; }
-.btn--buy {
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
-  color: var(--white);
-  width: 100%;
-  font-size: 22px;
-  box-shadow: 0 8px 0 #0f7a36, 0 14px 30px rgba(22, 163, 74, .35);
-}
-.btn--sm { width: auto; font-size: 16px; padding: 12px 22px; box-shadow: 0 4px 0 #0f7a36; }
-/* animações contínuas só começam após a 1ª interação (classe .anim no <html>, ver main.js):
+      /* ---------- Botões ---------- */
+      .btn {
+        display: inline-block;
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: 0.3px;
+        text-decoration: none;
+        text-align: center;
+        padding: 18px 36px;
+        border-radius: 999px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          filter 0.2s;
+        cursor: pointer;
+        border: 0;
+        max-width: 100%;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.05);
+      }
+      .btn--primary {
+        background: linear-gradient(135deg, var(--green), var(--green-dark));
+        color: var(--white);
+        box-shadow:
+          0 8px 0 #0f7a36,
+          0 14px 30px rgba(22, 163, 74, 0.35);
+      }
+      .btn--primary:active {
+        transform: translateY(4px);
+        box-shadow: 0 4px 0 #0f7a36;
+      }
+      .btn--buy {
+        background: linear-gradient(135deg, var(--green), var(--green-dark));
+        color: var(--white);
+        width: 100%;
+        font-size: 22px;
+        box-shadow:
+          0 8px 0 #0f7a36,
+          0 14px 30px rgba(22, 163, 74, 0.35);
+      }
+      .btn--sm {
+        width: auto;
+        font-size: 16px;
+        padding: 12px 22px;
+        box-shadow: 0 4px 0 #0f7a36;
+      }
+      /* animações contínuas só começam após a 1ª interação (classe .anim no <html>, ver main.js):
    assim a tela "termina de carregar" mais cedo para o Google (Speed Index) */
-.anim .btn--pulse { animation: pulse 2.2s infinite; }
+      .anim .btn--pulse {
+        animation: pulse 2.2s infinite;
+      }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-}
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.04);
+        }
+      }
 
-/* ---------- Hero ----------
+      /* ---------- Hero ----------
    Medidas do neureducar.com (desktop / celular):
    logo 222x169 / 161x121 · texto 24 / 18px · imagem 616x444 / 328x235
    botão 625x64 fonte 24 / 328x48 fonte 18 · "role a página" 24 / 18px */
-.hero {
-  background:
-    radial-gradient(circle at 10% 20%, rgba(255, 200, 61, .25), transparent 40%),
-    radial-gradient(circle at 90% 10%, rgba(236, 72, 153, .18), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(47, 128, 237, .15), transparent 50%),
-    var(--bg-soft);
-  padding: 20px 0 28px;
-  text-align: center;
-}
-.hero__inner { display: flex; flex-direction: column; align-items: center; }
-.hero__logo {
-  width: 260px;
-  max-width: 80%;
-  height: auto;
-  border-radius: 16px;
-  mix-blend-mode: multiply;
-}
-.hero__title {
-  font-family: 'Poppins', var(--font-body);
-  font-weight: 700;
-  color: var(--navy);
-  font-size: 20px;
-  line-height: 1.3;
-  margin: 14px 0 8px;
-  max-width: 720px;
-}
-.hl { padding: 0 4px; border-radius: 6px; }
-.hl--pink { background: #ffd6ea; color: #c21d6f; }
-.hl--yellow { background: var(--yellow-soft); color: #b77900; }
-.hl--blue { background: #dbeafe; color: #1d5fc4; }
-.hero__subtitle {
-  font-family: 'Poppins', var(--font-body);
-  font-size: 15px;
-  line-height: 1.4;
-  color: #5b5f6e;
-  max-width: 640px;
-}
-.hero__media {
-  width: 100%;
-  max-width: 328px;
-  margin: 18px 0;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 10px 28px rgba(60, 40, 120, .18);
-}
-.hero__media picture, .combo__media picture { display: block; }
-.hero__media img { width: 100%; height: auto; }
-.hero .btn {
-  width: 100%;
-  max-width: 328px;
-  min-height: 48px;
-  padding: 12px 16px;
-  font-family: 'Poppins', var(--font-body);
-  font-size: 18px;
-  font-weight: 700;
-  border-radius: 16px;
-  background: #15803d;            /* verde mais escuro: contraste 5:1 com o texto branco (antes #11bd55, 2,5:1) */
-  box-shadow: 0 6px 0 #0d5c2b, 0 10px 22px rgba(21, 128, 61, .3);
-}
-.hero__badges {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
-  list-style: none; margin-top: 16px; font-weight: 700; color: var(--navy); font-size: 13px;
-}
-.scroll-hint {
-  font-family: 'Poppins', var(--font-body);
-  margin-top: 14px; color: #5b5f6e; font-size: 16px;
-}
-.anim .scroll-hint { animation: bounce 2s infinite; }
-@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+      .hero {
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(255, 200, 61, 0.25),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(236, 72, 153, 0.18),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 50% 100%,
+            rgba(47, 128, 237, 0.15),
+            transparent 50%
+          ),
+          var(--bg-soft);
+        padding: 20px 0 28px;
+        text-align: center;
+      }
+      .hero__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero__logo {
+        width: 260px;
+        max-width: 80%;
+        height: auto;
+        border-radius: 16px;
+        mix-blend-mode: multiply;
+      }
+      .hero__title {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 700;
+        color: var(--navy);
+        font-size: 20px;
+        line-height: 1.3;
+        margin: 14px 0 8px;
+        max-width: 720px;
+      }
+      .hl {
+        padding: 0 4px;
+        border-radius: 6px;
+      }
+      .hl--pink {
+        background: #ffd6ea;
+        color: #c21d6f;
+      }
+      .hl--yellow {
+        background: var(--yellow-soft);
+        color: #b77900;
+      }
+      .hl--blue {
+        background: #dbeafe;
+        color: #1d5fc4;
+      }
+      .hero__subtitle {
+        font-family: "Poppins", var(--font-body);
+        font-size: 15px;
+        line-height: 1.4;
+        color: #5b5f6e;
+        max-width: 640px;
+      }
+      .hero__media {
+        width: 100%;
+        max-width: 328px;
+        margin: 18px 0;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(60, 40, 120, 0.18);
+      }
+      .hero__media picture,
+      .combo__media picture {
+        display: block;
+      }
+      .hero__media img {
+        width: 100%;
+        height: auto;
+      }
+      .hero .btn {
+        width: 100%;
+        max-width: 328px;
+        min-height: 48px;
+        padding: 12px 16px;
+        font-family: "Poppins", var(--font-body);
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 16px;
+        background: #15803d; /* verde mais escuro: contraste 5:1 com o texto branco (antes #11bd55, 2,5:1) */
+        box-shadow:
+          0 6px 0 #0d5c2b,
+          0 10px 22px rgba(21, 128, 61, 0.3);
+      }
+      .hero__badges {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 14px;
+        list-style: none;
+        margin-top: 16px;
+        font-weight: 700;
+        color: var(--navy);
+        font-size: 13px;
+      }
+      .scroll-hint {
+        font-family: "Poppins", var(--font-body);
+        margin-top: 14px;
+        color: #5b5f6e;
+        font-size: 16px;
+      }
+      .anim .scroll-hint {
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+      }
 
-@media (min-width: 721px) {
-  .hero { padding: 24px 0 36px; }
-  .hero__logo { width: 380px; }
-  .hero__title { font-size: 28px; margin-top: 18px; }
-  .hero__subtitle { font-size: 18px; }
-  .hero__media { max-width: 616px; margin: 24px 0; }
-  .hero .btn { max-width: 625px; min-height: 64px; font-size: 24px; }
-  .hero__badges { font-size: 14px; }
-  .scroll-hint { font-size: 24px; margin-top: 18px; }
-}
+      @media (min-width: 721px) {
+        .hero {
+          padding: 24px 0 36px;
+        }
+        .hero__logo {
+          width: 380px;
+        }
+        .hero__title {
+          font-size: 28px;
+          margin-top: 18px;
+        }
+        .hero__subtitle {
+          font-size: 18px;
+        }
+        .hero__media {
+          max-width: 616px;
+          margin: 24px 0;
+        }
+        .hero .btn {
+          max-width: 625px;
+          min-height: 64px;
+          font-size: 24px;
+        }
+        .hero__badges {
+          font-size: 14px;
+        }
+        .scroll-hint {
+          font-size: 24px;
+          margin-top: 18px;
+        }
+      }
 
-/* ---------- Seções ---------- */
-.section { padding: 80px 0; }
-.section--soft { background: var(--bg-soft); }
-.section--yellow { background: linear-gradient(180deg, var(--yellow-soft), #fffaf0); }
-.section--purple {
-  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
-  color: var(--white);
-}
-.section--purple .section__title { color: var(--white); }
+      /* ---------- Seções ---------- */
+      .section {
+        padding: 80px 0;
+      }
+      .section--soft {
+        background: var(--bg-soft);
+      }
+      .section--yellow {
+        background: linear-gradient(180deg, var(--yellow-soft), #fffaf0);
+      }
+      .section--purple {
+        background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+        color: var(--white);
+      }
+      .section--purple .section__title {
+        color: var(--white);
+      }
 
-.eyebrow {
-  display: block; text-align: center;
-  font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: 14px;
-  color: var(--purple); margin-bottom: 10px;
-}
-.eyebrow--light { color: var(--yellow); }
-.section__title {
-  font-family: var(--font-title);
-  font-size: clamp(26px, 4vw, 40px);
-  line-height: 1.2;
-  color: var(--navy);
-  text-align: center;
-  margin-bottom: 16px;
-}
-.section__title--left { text-align: left; }
-.section__lead { text-align: center; color: var(--muted); max-width: 700px; margin: 0 auto 50px; }
+      .eyebrow {
+        display: block;
+        text-align: center;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 14px;
+        color: var(--purple);
+        margin-bottom: 10px;
+      }
+      .eyebrow--light {
+        color: var(--yellow);
+      }
+      .section__title {
+        font-family: var(--font-title);
+        font-size: clamp(26px, 4vw, 40px);
+        line-height: 1.2;
+        color: var(--navy);
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .section__title--left {
+        text-align: left;
+      }
+      .section__lead {
+        text-align: center;
+        color: var(--muted);
+        max-width: 700px;
+        margin: 0 auto 50px;
+      }
 
-/* ---------- O que você terá direito (grade de recursos) ----------
+      /* ---------- O que você terá direito (grade de recursos) ----------
    Medidas copiadas do neureducar.com: Poppins, título 30/24px #DE7FAB,
    nome 24/18px #474747, descrição 18/16px #434343, colunas de 392px. */
-#recursos .container { max-width: 1264px; }
-.tools__title {
-  font-family: 'Poppins', var(--font-body);
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 1.3;
-  color: #d0578f;                 /* rosa um pouco mais forte: contraste 3,9:1 (antes #de7fab, 2,7:1) */
-  text-align: center;
-  margin-bottom: 20px;
-}
-.tools__lead {
-  font-family: 'Poppins', var(--font-body);
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 1.5;
-  color: #6b6b6b;
-  text-align: center;
-  max-width: 900px;
-  margin: 0 auto 48px;
-}
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 48px 24px;
-}
-.tool {
-  width: 392px;
-  max-width: 100%;
-  text-align: center;
-}
-.tool__media {
-  width: 340px;
-  max-width: 100%;
-  aspect-ratio: 1 / 1;            /* caixa quadrada */
-  margin: 0 auto 20px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #fff;
-}
-.tool__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;              /* preenche a caixa: bordas arredondadas iguais em todas */
-}
-/* Higiene masculino: os selos ficam na borda direita, então o corte fica mais à esquerda */
-.tool__media--right img { object-position: 70% center; }
-/* Imagem inteira (sem corte), mantendo os cantos arredondados */
-.tool__media--full { aspect-ratio: auto; }
-.tool__media--full img { height: auto; object-fit: contain; }
-.tool__name {
-  font-family: 'Poppins', var(--font-body);
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 1.3;
-  color: #474747;
-  margin-bottom: 10px;
-}
-.tool__name strong { font-weight: 700; display: block; }
-.tool p {
-  font-family: 'Poppins', var(--font-body);
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.3;
-  color: #434343;
-  margin: 0;
-}
+      #recursos .container {
+        max-width: 1264px;
+      }
+      .tools__title {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 700;
+        font-size: 30px;
+        line-height: 1.3;
+        color: #d0578f; /* rosa um pouco mais forte: contraste 3,9:1 (antes #de7fab, 2,7:1) */
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .tools__lead {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 1.5;
+        color: #6b6b6b;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto 48px;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 48px 24px;
+      }
+      .tool {
+        width: 392px;
+        max-width: 100%;
+        text-align: center;
+      }
+      .tool__media {
+        width: 340px;
+        max-width: 100%;
+        aspect-ratio: 1 / 1; /* caixa quadrada */
+        margin: 0 auto 20px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .tool__media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover; /* preenche a caixa: bordas arredondadas iguais em todas */
+      }
+      /* Higiene masculino: os selos ficam na borda direita, então o corte fica mais à esquerda */
+      .tool__media--right img {
+        object-position: 70% center;
+      }
+      /* Imagem inteira (sem corte), mantendo os cantos arredondados */
+      .tool__media--full {
+        aspect-ratio: auto;
+      }
+      .tool__media--full img {
+        height: auto;
+        object-fit: contain;
+      }
+      .tool__name {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 1.3;
+        color: #474747;
+        margin-bottom: 10px;
+      }
+      .tool__name strong {
+        font-weight: 700;
+        display: block;
+      }
+      .tool p {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 1.3;
+        color: #434343;
+        margin: 0;
+      }
 
-/* ---------- Benefícios ---------- */
-.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
-.benefit {
-  background: var(--white); border-radius: var(--radius); padding: 30px 26px;
-  box-shadow: var(--shadow); border: 2px solid var(--purple-soft); text-align: center;
-  transition: transform .25s;
-}
-.benefit:hover { transform: translateY(-6px); }
-.benefit__icon {
-  width: 72px; height: 72px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 34px; margin: 0 auto 16px;
-}
-.bg-purple { background: var(--purple-soft); }
-.bg-yellow { background: var(--yellow-soft); }
-.bg-blue { background: #dbeafe; }
-.bg-pink { background: #fce7f3; }
-.bg-green { background: #dcfce7; }
-.bg-orange { background: #ffedd5; }
-.benefit h3 { font-family: var(--font-title); color: var(--navy); font-size: 21px; margin-bottom: 8px; }
-.benefit p { color: var(--muted); font-size: 16px; }
+      /* ---------- Benefícios ---------- */
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .benefit {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 30px 26px;
+        box-shadow: var(--shadow);
+        border: 2px solid var(--purple-soft);
+        text-align: center;
+        transition: transform 0.25s;
+      }
+      .benefit:hover {
+        transform: translateY(-6px);
+      }
+      .benefit__icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 34px;
+        margin: 0 auto 16px;
+      }
+      .bg-purple {
+        background: var(--purple-soft);
+      }
+      .bg-yellow {
+        background: var(--yellow-soft);
+      }
+      .bg-blue {
+        background: #dbeafe;
+      }
+      .bg-pink {
+        background: #fce7f3;
+      }
+      .bg-green {
+        background: #dcfce7;
+      }
+      .bg-orange {
+        background: #ffedd5;
+      }
+      .benefit h3 {
+        font-family: var(--font-title);
+        color: var(--navy);
+        font-size: 21px;
+        margin-bottom: 8px;
+      }
+      .benefit p {
+        color: var(--muted);
+        font-size: 16px;
+      }
 
-/* ---------- Passos ---------- */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
-.step {
-  position: relative; background: rgba(255, 255, 255, .1);
-  border: 2px solid rgba(255, 255, 255, .2); border-radius: var(--radius);
-  padding: 40px 26px 30px; text-align: center;
-}
-.step__num {
-  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
-  width: 42px; height: 42px; border-radius: 50%;
-  background: var(--yellow); color: var(--navy);
-  font-family: var(--font-title); font-weight: 700; font-size: 22px;
-  display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
-}
-.step__icon { font-size: 46px; margin-bottom: 10px; }
-.step h3 { font-family: var(--font-title); font-size: 24px; margin-bottom: 8px; }
-.step p { opacity: .92; font-size: 16px; }
+      /* ---------- Passos ---------- */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .step {
+        position: relative;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: var(--radius);
+        padding: 40px 26px 30px;
+        text-align: center;
+      }
+      .step__num {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--yellow);
+        color: var(--navy);
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: 22px;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      }
+      .step__icon {
+        font-size: 46px;
+        margin-bottom: 10px;
+      }
+      .step h3 {
+        font-family: var(--font-title);
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      .step p {
+        opacity: 0.92;
+        font-size: 16px;
+      }
 
-/* ---------- Público ---------- */
-.audience {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 36px;
-}
-.audience__item {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--white); border: 2px solid var(--purple-soft);
-  border-radius: 999px; padding: 12px 22px; font-size: 24px;
-  box-shadow: var(--shadow);
-}
-.audience__item span { font-size: 16px; font-weight: 800; color: var(--navy); }
-.note {
-  margin: 36px auto 0; max-width: 720px; text-align: center;
-  background: var(--purple-soft); border-left: 6px solid var(--purple);
-  padding: 20px 24px; border-radius: var(--radius-sm);
-}
+      /* ---------- Público ---------- */
+      .audience {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 36px;
+      }
+      .audience__item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--white);
+        border: 2px solid var(--purple-soft);
+        border-radius: 999px;
+        padding: 12px 22px;
+        font-size: 24px;
+        box-shadow: var(--shadow);
+      }
+      .audience__item span {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .note {
+        margin: 36px auto 0;
+        max-width: 720px;
+        text-align: center;
+        background: var(--purple-soft);
+        border-left: 6px solid var(--purple);
+        padding: 20px 24px;
+        border-radius: var(--radius-sm);
+      }
 
-/* ---------- Super Combo (empilhado, mobile-first) ---------- */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.combo {
-  max-width: 620px;
-  margin: 0 auto;
-  text-align: center;
-}
-.combo__title {
-  font-family: 'Poppins', var(--font-body);
-  font-weight: 400;
-  font-size: 28px;
-  line-height: 1.2;
-  color: #7a7a7a;
-  margin-bottom: 10px;
-}
-.combo__title strong { display: block; font-weight: 700; color: #6b6b6b; }
-.combo__count {
-  font-family: 'Poppins', var(--font-body);
-  font-weight: 700;
-  font-size: 26px;
-  color: #3b7fc4;               /* azul */
-  margin-bottom: 14px;
-}
-.combo__plus {
-  display: inline-grid; place-items: center;
-  width: 30px; height: 30px; border-radius: 8px;
-  background: #3b7fc4; color: var(--white);
-  font-size: 26px; line-height: 1; vertical-align: -4px; margin: 0 6px;
-}
-.combo__media { position: relative; z-index: 1; padding: 0 4px; }
-.combo__media img {
-  width: 100%;
-  border-radius: 14px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .15);
-}
-.combo__panel {
-  background: #95bfe6;          /* azul claro, igual à página de obrigado */
-  background: radial-gradient(ellipse at 50% 35%, #a9cdef 0%, #8ab6e0 100%);
-  color: var(--white);
-  text-shadow: 0 1px 2px rgba(30, 70, 120, .35);  /* leitura do branco no azul claro */
-  border-radius: 18px;
-  margin-top: -60px;            /* painel começa por trás da imagem */
-  padding: 84px 22px 26px;
-  text-align: left;
-}
-.combo__list { list-style: none; display: grid; gap: 14px; margin: 0 0 24px; padding: 0; }
-.combo__list li { font-family: 'Poppins', var(--font-body); font-size: 17px; line-height: 1.35; }
-.combo__price { text-align: center; margin-bottom: 20px; }
-.combo__from { font-family: 'Poppins', var(--font-body); font-weight: 700; font-size: 17px; }
-.combo__from s { color: #8b0a2a; text-decoration-color: #e11d48; text-decoration-thickness: 3px; margin-right: 4px; }
-.combo__value {
-  font-family: 'Poppins', var(--font-body); font-weight: 700;
-  font-size: 54px; line-height: 1.1;
-  color: #ffe14d; text-shadow: 0 3px 0 rgba(30, 70, 120, .35);
-}
-.combo__installments { font-family: 'Poppins', var(--font-body); font-size: 16px; }
-.combo__panel .btn--buy, .combo__panel .pay-flags { text-shadow: none; }
-.combo__panel .btn--buy { font-size: clamp(15px, 4.3vw, 21px); padding: 18px 10px; white-space: nowrap; }
+      /* ---------- Super Combo (empilhado, mobile-first) ---------- */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .combo {
+        max-width: 620px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .combo__title {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 400;
+        font-size: 28px;
+        line-height: 1.2;
+        color: #7a7a7a;
+        margin-bottom: 10px;
+      }
+      .combo__title strong {
+        display: block;
+        font-weight: 700;
+        color: #6b6b6b;
+      }
+      .combo__count {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 700;
+        font-size: 26px;
+        color: #3b7fc4; /* azul */
+        margin-bottom: 14px;
+      }
+      .combo__plus {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #3b7fc4;
+        color: var(--white);
+        font-size: 26px;
+        line-height: 1;
+        vertical-align: -4px;
+        margin: 0 6px;
+      }
+      .combo__media {
+        position: relative;
+        z-index: 1;
+        padding: 0 4px;
+      }
+      .combo__media img {
+        width: 100%;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      }
+      .combo__panel {
+        background: #95bfe6; /* azul claro, igual à página de obrigado */
+        background: radial-gradient(
+          ellipse at 50% 35%,
+          #a9cdef 0%,
+          #8ab6e0 100%
+        );
+        color: var(--white);
+        text-shadow: 0 1px 2px rgba(30, 70, 120, 0.35); /* leitura do branco no azul claro */
+        border-radius: 18px;
+        margin-top: -60px; /* painel começa por trás da imagem */
+        padding: 84px 22px 26px;
+        text-align: left;
+      }
+      .combo__list {
+        list-style: none;
+        display: grid;
+        gap: 14px;
+        margin: 0 0 24px;
+        padding: 0;
+      }
+      .combo__list li {
+        font-family: "Poppins", var(--font-body);
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .combo__price {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .combo__from {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .combo__from s {
+        color: #8b0a2a;
+        text-decoration-color: #e11d48;
+        text-decoration-thickness: 3px;
+        margin-right: 4px;
+      }
+      .combo__value {
+        font-family: "Poppins", var(--font-body);
+        font-weight: 700;
+        font-size: 54px;
+        line-height: 1.1;
+        color: #ffe14d;
+        text-shadow: 0 3px 0 rgba(30, 70, 120, 0.35);
+      }
+      .combo__installments {
+        font-family: "Poppins", var(--font-body);
+        font-size: 16px;
+      }
+      .combo__panel .btn--buy,
+      .combo__panel .pay-flags {
+        text-shadow: none;
+      }
+      .combo__panel .btn--buy {
+        font-size: clamp(15px, 4.3vw, 21px);
+        padding: 18px 10px;
+        white-space: nowrap;
+      }
 
-/* Bandeiras de pagamento */
-.pay-flags {
-  list-style: none; padding: 0; margin: 18px 0 0;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
-}
-.flag {
-  height: 24px; min-width: 34px; padding: 0 5px;
-  background: var(--white); border-radius: 5px;
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-  font-family: Arial, sans-serif; font-weight: 800; font-size: 12px; line-height: 1;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
-}
-.flag--pix { color: #00796b; font-size: 13px; text-transform: lowercase; }
-.flag--pix img { width: 15px; height: 15px; display: block; }
-.flag--visa { color: #1a1f71; font-style: italic; font-size: 13px; letter-spacing: .5px; }
-.flag--master span { width: 15px; height: 15px; border-radius: 50%; background: #eb001b; }
-.flag--master span + span { background: #f79e1b; margin-left: -7px; mix-blend-mode: multiply; }
-.flag--elo { color: #111; font-size: 14px; }
-.flag--amex { background: #2e77bc; color: var(--white); font-size: 11px; }
-.flag--hiper { background: #b3131b; color: var(--white); font-size: 11px; }
+      /* Bandeiras de pagamento */
+      .pay-flags {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+      }
+      .flag {
+        height: 24px;
+        min-width: 34px;
+        padding: 0 5px;
+        background: var(--white);
+        border-radius: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-family: Arial, sans-serif;
+        font-weight: 800;
+        font-size: 12px;
+        line-height: 1;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      }
+      .flag--pix {
+        color: #00796b;
+        font-size: 13px;
+        text-transform: lowercase;
+      }
+      .flag--pix img {
+        width: 15px;
+        height: 15px;
+        display: block;
+      }
+      .flag--visa {
+        color: #1a1f71;
+        font-style: italic;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+      }
+      .flag--master span {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #eb001b;
+      }
+      .flag--master span + span {
+        background: #f79e1b;
+        margin-left: -7px;
+        mix-blend-mode: multiply;
+      }
+      .flag--elo {
+        color: #111;
+        font-size: 14px;
+      }
+      .flag--amex {
+        background: #2e77bc;
+        color: var(--white);
+        font-size: 11px;
+      }
+      .flag--hiper {
+        background: #b3131b;
+        color: var(--white);
+        font-size: 11px;
+      }
 
-/* Selos de confiança */
-.trust {
-  list-style: none; padding: 0; margin: 22px 0 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-}
-.trust li {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  font-family: 'Poppins', var(--font-body); font-size: 12px; font-weight: 700;
-  line-height: 1.2; color: #555; text-transform: uppercase;
-}
-.trust svg { width: 38px; height: 38px; }
+      /* Selos de confiança */
+      .trust {
+        list-style: none;
+        padding: 0;
+        margin: 22px 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .trust li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-family: "Poppins", var(--font-body);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #555;
+        text-transform: uppercase;
+      }
+      .trust svg {
+        width: 38px;
+        height: 38px;
+      }
 
-@media (min-width: 721px) {
-  .combo__title { font-size: 40px; }
-  .combo__count { font-size: 34px; }
-  .combo__plus { width: 38px; height: 38px; font-size: 32px; }
-  .combo__panel { padding: 96px 44px 32px; }
-  .combo__list li { font-size: 20px; }
-  .combo__value { font-size: 68px; }
-  .combo__from { font-size: 20px; }
-  .combo__installments { font-size: 18px; }
-  .trust li { font-size: 13px; }
-  .trust svg { width: 44px; height: 44px; }
-  .pay-flags { gap: 6px; }
-  .flag { height: 26px; min-width: 42px; padding: 0 7px; }
-}
+      @media (min-width: 721px) {
+        .combo__title {
+          font-size: 40px;
+        }
+        .combo__count {
+          font-size: 34px;
+        }
+        .combo__plus {
+          width: 38px;
+          height: 38px;
+          font-size: 32px;
+        }
+        .combo__panel {
+          padding: 96px 44px 32px;
+        }
+        .combo__list li {
+          font-size: 20px;
+        }
+        .combo__value {
+          font-size: 68px;
+        }
+        .combo__from {
+          font-size: 20px;
+        }
+        .combo__installments {
+          font-size: 18px;
+        }
+        .trust li {
+          font-size: 13px;
+        }
+        .trust svg {
+          width: 44px;
+          height: 44px;
+        }
+        .pay-flags {
+          gap: 6px;
+        }
+        .flag {
+          height: 26px;
+          min-width: 42px;
+          padding: 0 7px;
+        }
+      }
 
-/* ---------- Garantia ---------- */
-.guarantee {
-  display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center;
-  max-width: 900px;
-}
-.guarantee__seal {
-  width: 190px; height: 190px; border-radius: 50%;
-  background: radial-gradient(circle, var(--yellow) 55%, #f5a800 56%);
-  border: 8px dashed var(--white); outline: 6px solid var(--yellow);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: var(--navy); box-shadow: var(--shadow-lg);
-}
-.guarantee__days { font-family: var(--font-title); font-size: 72px; font-weight: 700; line-height: 1; }
-.guarantee__text { font-weight: 800; font-size: 14px; text-align: center; line-height: 1.2; }
+      /* ---------- Garantia ---------- */
+      .guarantee {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 40px;
+        align-items: center;
+        max-width: 900px;
+      }
+      .guarantee__seal {
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--yellow) 55%, #f5a800 56%);
+        border: 8px dashed var(--white);
+        outline: 6px solid var(--yellow);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--navy);
+        box-shadow: var(--shadow-lg);
+      }
+      .guarantee__days {
+        font-family: var(--font-title);
+        font-size: 72px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .guarantee__text {
+        font-weight: 800;
+        font-size: 14px;
+        text-align: center;
+        line-height: 1.2;
+      }
 
-/* ---------- FAQ ---------- */
-.faq { display: grid; gap: 14px; margin-top: 36px; }
-.faq details {
-  background: var(--white); border-radius: var(--radius-sm);
-  box-shadow: var(--shadow); border: 2px solid var(--purple-soft); overflow: hidden;
-}
-.faq summary {
-  list-style: none; cursor: pointer; padding: 20px 56px 20px 22px;
-  font-weight: 800; color: var(--navy); position: relative;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: '+'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
-  width: 28px; height: 28px; border-radius: 50%; background: var(--purple); color: var(--white);
-  display: grid; place-items: center; font-size: 20px; transition: transform .25s;
-}
-.faq details[open] summary::after { content: '−'; }
-.faq details p { padding: 0 22px 20px; color: var(--muted); }
+      /* ---------- FAQ ---------- */
+      .faq {
+        display: grid;
+        gap: 14px;
+        margin-top: 36px;
+      }
+      .faq details {
+        background: var(--white);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow);
+        border: 2px solid var(--purple-soft);
+        overflow: hidden;
+      }
+      .faq summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 20px 56px 20px 22px;
+        font-weight: 800;
+        color: var(--navy);
+        position: relative;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary::after {
+        content: "+";
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--purple);
+        color: var(--white);
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        transition: transform 0.25s;
+      }
+      .faq details[open] summary::after {
+        content: "−";
+      }
+      .faq details p {
+        padding: 0 22px 20px;
+        color: var(--muted);
+      }
 
-/* ---------- Rodapé ---------- */
-.footer { background: var(--navy); color: rgba(255, 255, 255, .8); text-align: center; padding: 40px 0 110px; font-size: 14px; }
-.footer p + p { margin-top: 8px; }
-.footer a { color: var(--white); }
-.footer__brand { font-family: var(--font-title); font-size: 18px; color: var(--white); }
-.footer__company { font-weight: 700; letter-spacing: .5px; font-size: 13px; }
-.footer__cnpj { font-size: 13px; opacity: .75; }
+      /* ---------- Rodapé ---------- */
+      .footer {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        padding: 40px 0 110px;
+        font-size: 14px;
+      }
+      .footer p + p {
+        margin-top: 8px;
+      }
+      .footer a {
+        color: var(--white);
+      }
+      .footer__brand {
+        font-family: var(--font-title);
+        font-size: 18px;
+        color: var(--white);
+      }
+      .footer__company {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        font-size: 13px;
+      }
+      .footer__cnpj {
+        font-size: 13px;
+        opacity: 0.75;
+      }
 
-/* ---------- CTA fixo ---------- */
-.sticky-cta {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  display: none; align-items: center; justify-content: space-between; gap: 12px;
-  background: var(--white); padding: 12px 16px;
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, .12);
-  transform: translateY(110%); transition: transform .3s ease;
-}
-.sticky-cta.is-visible { transform: translateY(0); }
-.sticky-cta__label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; }
-.sticky-cta__price { font-family: var(--font-title); font-weight: 700; font-size: 22px; color: var(--green-dark); }
+      /* ---------- CTA fixo ---------- */
+      .sticky-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--white);
+        padding: 12px 16px;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+        transform: translateY(110%);
+        transition: transform 0.3s ease;
+      }
+      .sticky-cta.is-visible {
+        transform: translateY(0);
+      }
+      .sticky-cta__label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .sticky-cta__price {
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: 22px;
+        color: var(--green-dark);
+      }
 
-/* ---------- WhatsApp flutuante ---------- */
-.whatsapp-float {
-  position: fixed; right: 20px; bottom: 24px; z-index: 60;
-  width: 60px; height: 60px; border-radius: 50%;
-  background: #25d366; color: var(--white);
-  display: grid; place-items: center;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, .45);
-  transition: transform .2s ease, bottom .3s ease;
-}
-.whatsapp-float:hover { transform: scale(1.1); }
-.whatsapp-float::before {
-  content: ''; position: absolute; inset: 0; border-radius: 50%;
-  background: #25d366; z-index: -1; opacity: 0;
-}
-.anim .whatsapp-float::before { animation: wa-ping 2s infinite; }
-@keyframes wa-ping {
-  0% { transform: scale(1); opacity: .6; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-/* no celular, sobe quando a barra de compra fixa aparece */
-body.has-sticky .whatsapp-float { bottom: 96px; }
+      /* ---------- WhatsApp flutuante ---------- */
+      .whatsapp-float {
+        position: fixed;
+        right: 20px;
+        bottom: 24px;
+        z-index: 60;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #25d366;
+        color: var(--white);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+        transition:
+          transform 0.2s ease,
+          bottom 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+      }
+      .whatsapp-float::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: #25d366;
+        z-index: -1;
+        opacity: 0;
+      }
+      .anim .whatsapp-float::before {
+        animation: wa-ping 2s infinite;
+      }
+      @keyframes wa-ping {
+        0% {
+          transform: scale(1);
+          opacity: 0.6;
+        }
+        100% {
+          transform: scale(1.6);
+          opacity: 0;
+        }
+      }
+      /* no celular, sobe quando a barra de compra fixa aparece */
+      body.has-sticky .whatsapp-float {
+        bottom: 96px;
+      }
 
-/* ---------- Animação de entrada ---------- */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .anim .btn--pulse, .anim .scroll-hint, .anim .whatsapp-float::before { animation: none; }
-  html { scroll-behavior: auto; }
-}
+      /* ---------- Animação de entrada ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .anim .btn--pulse,
+        .anim .scroll-hint,
+        .anim .whatsapp-float::before {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
 
-/* ---------- Responsivo ---------- */
-@media (max-width: 900px) {
-  .benefits, .steps { grid-template-columns: 1fr 1fr; }
-  .steps { gap: 40px 24px; }
-}
+      /* ---------- Responsivo ---------- */
+      @media (max-width: 900px) {
+        .benefits,
+        .steps {
+          grid-template-columns: 1fr 1fr;
+        }
+        .steps {
+          gap: 40px 24px;
+        }
+      }
 
-@media (max-width: 720px) {
-  body { font-size: 16px; }
-  .topbar { font-size: 15px; padding: 10px 12px; }
-  .section { padding: 60px 0; }
-  .tools__title { font-size: 24px; }
-  .tools__lead { font-size: 16px; margin-bottom: 36px; }
-  .tools { gap: 40px; }
-  .tool__media { width: 100%; max-width: 340px; }
-  .tool__name { font-size: 18px; }
-  .tool p { font-size: 16px; }
-  .benefits, .steps { grid-template-columns: 1fr; }
-  .guarantee { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 24px; }
-  .section__title--left { text-align: center; }
-  .btn { font-size: 18px; padding: 16px 24px; }
-  .btn--buy { font-size: 19px; }
-  .sticky-cta { display: flex; }
-}
+      @media (max-width: 720px) {
+        body {
+          font-size: 16px;
+        }
+        .topbar {
+          font-size: 15px;
+          padding: 10px 12px;
+        }
+        .section {
+          padding: 60px 0;
+        }
+        .tools__title {
+          font-size: 24px;
+        }
+        .tools__lead {
+          font-size: 16px;
+          margin-bottom: 36px;
+        }
+        .tools {
+          gap: 40px;
+        }
+        .tool__media {
+          width: 100%;
+          max-width: 340px;
+        }
+        .tool__name {
+          font-size: 18px;
+        }
+        .tool p {
+          font-size: 16px;
+        }
+        .benefits,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .guarantee {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          text-align: center;
+          gap: 24px;
+        }
+        .section__title--left {
+          text-align: center;
+        }
+        .btn {
+          font-size: 18px;
+          padding: 16px 24px;
+        }
+        .btn--buy {
+          font-size: 19px;
+        }
+        .sticky-cta {
+          display: flex;
+        }
+      }
     </style>
   </head>
   <body>
@@ -850,297 +1432,298 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
     </header>
 
     <main>
-    <!-- ============ RECURSOS ============ -->
-    <section class="section" id="recursos">
-      <div class="container">
-        <h2 class="tools__title">👉 O que você terá direito:</h2>
-        <p class="tools__lead">
-          Você terá acesso a diversos recursos terapêuticos exclusivos e 100%
-          práticos, prontos para imprimir. São materiais lúdicos, visuais e
-          interativos que transformam o aprendizado das emoções, do autocontrole
-          e das rotinas diárias em momentos leves e significativos!
-        </p>
-
-        <div class="tools">
-          <article class="tool reveal">
-            <div class="tool__media tool__media--full">
-              <img
-                width="826"
-                height="900"
-                src="assets/img/expressoes-card-600.webp"
-                srcset="
-                  assets/img/expressoes-card-400.webp 400w,
-                  assets/img/expressoes-card-600.webp 600w,
-                  assets/img/expressoes-card-680.webp 680w
-                "
-                sizes="340px"
-                alt="Jogo das Expressões: recorte os rostinhos, escolha olhos e bocas e monte diferentes expressões"
-                loading="lazy"
-              />
-            </div>
-            <h3 class="tool__name">
-              <strong>😊 Jogo das Expressões:</strong> Montando Emoções no Rosto
-            </h3>
-            <p>
-              A criança combina peças de olhos e bocas para montar expressões e
-              descobre como cada emoção aparece no rosto. Desenvolve empatia,
-              observação e comunicação.
-            </p>
-          </article>
-
-          <article class="tool reveal">
-            <div class="tool__media">
-              <img
-                width="900"
-                height="895"
-                src="assets/img/tapa-certo-card-600.webp"
-                srcset="
-                  assets/img/tapa-certo-card-400.webp 400w,
-                  assets/img/tapa-certo-card-600.webp 600w,
-                  assets/img/tapa-certo-card-680.webp 680w
-                "
-                sizes="340px"
-                alt="Tapa Certo das Emoções: jogo com cartas redondas para identificar emoções"
-                loading="lazy"
-              />
-            </div>
-            <h3 class="tool__name">
-              <strong>✋ Tapa Certo das Emoções:</strong> Identificando
-              Sentimentos
-            </h3>
-            <p>
-              Jogo rápido e divertido para identificar e nomear emoções, das
-              básicas às mais complexas, como ciúme, culpa, vergonha e saudade.
-              Quem bater primeiro na carta certa ganha!
-            </p>
-          </article>
-
-          <article class="tool reveal">
-            <div class="tool__media">
-              <img
-                width="897"
-                height="900"
-                src="assets/img/semaforo-card-600.webp"
-                srcset="
-                  assets/img/semaforo-card-400.webp 400w,
-                  assets/img/semaforo-card-600.webp 600w,
-                  assets/img/semaforo-card-680.webp 680w
-                "
-                sizes="340px"
-                alt="Semáforo das Emoções: atividade de velcro para ajudar crianças com TDAH a lidar com o impulso"
-                loading="lazy"
-              />
-            </div>
-            <h3 class="tool__name">
-              <strong>🚦 Semáforo das Emoções:</strong> Ensinando Autocontrole
-            </h3>
-            <p>
-              Atividade de velcro para lidar com o impulso. A criança lê a
-              situação e decide em que cor ficaria: parar, pensar ou agir. Ideal
-              para crianças com TDAH.
-            </p>
-          </article>
-
-          <article class="tool reveal">
-            <div class="tool__media tool__media--full">
-              <img
-                width="900"
-                height="821"
-                src="assets/img/higiene-masculino-600.webp"
-                srcset="
-                  assets/img/higiene-masculino-400.webp 400w,
-                  assets/img/higiene-masculino-600.webp 600w,
-                  assets/img/higiene-masculino-680.webp 680w
-                "
-                sizes="340px"
-                alt="Meu Mundinho da Higiene versão masculina com 6 atividades de velcro"
-                loading="lazy"
-              />
-            </div>
-            <h3 class="tool__name">
-              <strong>🚿 Mundinho da Higiene:</strong> Versão Masculina
-            </h3>
-            <p>
-              6 atividades de velcro com o passo a passo de ir ao banheiro,
-              tomar banho, lavar o cabelo, escovar os dentes, lavar as mãos e se
-              vestir sozinho.
-            </p>
-          </article>
-
-          <article class="tool reveal">
-            <div class="tool__media">
-              <img
-                width="900"
-                height="900"
-                src="assets/img/higiene-passo-rosa-600.webp"
-                srcset="
-                  assets/img/higiene-passo-rosa-400.webp 400w,
-                  assets/img/higiene-passo-rosa-600.webp 600w,
-                  assets/img/higiene-passo-rosa-680.webp 680w
-                "
-                sizes="340px"
-                alt="Meu Mundinho da Higiene versão feminina"
-                loading="lazy"
-              />
-            </div>
-            <h3 class="tool__name">
-              <strong>🎀 Mundinho da Higiene:</strong> Versão Feminina
-            </h3>
-            <p>
-              As mesmas 6 rotinas com uma personagem menina, para que cada
-              criança se identifique. Rotina visual clara que estimula
-              autonomia, excelente para crianças autistas.
-            </p>
-          </article>
-        </div>
-
-        <div class="center">
-          <a
-            href="https://pay.monetizze.com.br/KKF472927"
-            class="btn btn--primary"
-            data-checkout
-            >👉 QUERO TER ACESSO AGORA MESMO!</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BENEFÍCIOS ============ -->
-    <section class="section section--soft" id="beneficios">
-      <div class="container">
-        <span class="eyebrow">✅ Benefícios do combo</span>
-        <h2 class="section__title">O que esse kit desenvolve na criança</h2>
-        <div class="benefits">
-          <div class="benefit reveal">
-            <span class="benefit__icon bg-purple">🧠</span>
-            <h3>Inteligência emocional</h3>
-            <p>
-              Reconhecer, nomear e entender as próprias emoções e as dos outros.
-            </p>
-          </div>
-          <div class="benefit reveal">
-            <span class="benefit__icon bg-yellow">🚦</span>
-            <h3>Autocontrole e regulação</h3>
-            <p>
-              Aprender a parar, pensar e escolher como agir diante do impulso.
-            </p>
-          </div>
-          <div class="benefit reveal">
-            <span class="benefit__icon bg-blue">⚙️</span>
-            <h3>Autonomia e independência</h3>
-            <p>
-              Realizar as rotinas diárias passo a passo, com cada vez menos
-              ajuda.
-            </p>
-          </div>
-          <div class="benefit reveal">
-            <span class="benefit__icon bg-pink">🤝</span>
-            <h3>Habilidades sociais</h3>
-            <p>Empatia, comunicação e interação por meio de jogos em grupo.</p>
-          </div>
-          <div class="benefit reveal">
-            <span class="benefit__icon bg-green">🏠</span>
-            <h3>Rotinas e vida diária</h3>
-            <p>
-              Rotinas visuais claras que trazem previsibilidade e segurança.
-            </p>
-          </div>
-          <div class="benefit reveal">
-            <span class="benefit__icon bg-orange">🧩</span>
-            <h3>Linguagem e atenção</h3>
-            <p>Ampliação de vocabulário, foco e participação ativa.</p>
-          </div>
-        </div>
-        <div class="center">
-          <a
-            href="https://pay.monetizze.com.br/KKF472927"
-            class="btn btn--primary"
-            data-checkout
-            >📦 QUERO OS BENEFÍCIOS DO COMBO!</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ COMO FUNCIONA ============ -->
-    <section class="section section--purple" id="como-funciona">
-      <div class="container">
-        <span class="eyebrow eyebrow--light">🛠️ Como funciona</span>
-        <h2 class="section__title">Simples assim, em 3 passos</h2>
-        <div class="steps">
-          <div class="step reveal">
-            <span class="step__num">1</span>
-            <div class="step__icon">📩</div>
-            <h3>Receba</h3>
-            <p>
-              Logo após a confirmação do pagamento, você recebe no seu e-mail o
-              acesso a todos os arquivos em PDF.
-            </p>
-          </div>
-          <div class="step reveal">
-            <span class="step__num">2</span>
-            <div class="step__icon">🖨️</div>
-            <h3>Imprima</h3>
-            <p>
-              Imprima em papel couchê 180g ou em folha A4 comum e plastifique.
-              Depois é só recortar e colar o velcro.
-            </p>
-          </div>
-          <div class="step reveal">
-            <span class="step__num">3</span>
-            <div class="step__icon">🎉</div>
-            <h3>Aplique</h3>
-            <p>
-              Use em casa, em sala de aula ou nas sessões terapêuticas,
-              individualmente ou em grupo.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PARA QUEM É ============ -->
-    <section class="section" id="para-quem">
-      <div class="container">
-        <span class="eyebrow">💜 Para quem é</span>
-        <h2 class="section__title">Ideal para quem cuida e ensina</h2>
-        <div class="audience">
-          <div class="audience__item">🎓<span>Professores</span></div>
-          <div class="audience__item">🧠<span>Psicólogos</span></div>
-          <div class="audience__item">📚<span>Psicopedagogos</span></div>
-          <div class="audience__item">
-            ✋<span>Terapeutas Ocupacionais</span>
-          </div>
-          <div class="audience__item">🗣️<span>Fonoaudiólogos</span></div>
-          <div class="audience__item">
-            🤝<span>Acompanhantes Terapêuticos (AT)</span>
-          </div>
-          <div class="audience__item">
-            👩‍👧<span>Mães, pais e cuidadores</span>
-          </div>
-        </div>
-        <div class="note">
-          <strong>Indicado para crianças</strong> em fase de desenvolvimento
-          emocional e de autonomia,
-          <strong>incluindo crianças com TEA e TDAH</strong>.
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BÔNUS ============ -->
-    <section class="section" id="oferta">
-      <div class="container">
-        <div class="combo reveal">
-          <h2 class="combo__title">
-            🧠 SUPER COMBO <strong>Lapidando Emoções</strong>
-          </h2>
-          <p class="combo__count">
-            5 Recursos <span class="combo__plus" aria-hidden="true">+</span
-            ><span class="sr-only">mais</span> 1 Bônus
+      <!-- ============ RECURSOS ============ -->
+      <section class="section" id="recursos">
+        <div class="container">
+          <h2 class="tools__title">👉 O que você terá direito:</h2>
+          <p class="tools__lead">
+            Você terá acesso a diversos recursos terapêuticos exclusivos e 100%
+            práticos, prontos para imprimir. São materiais lúdicos, visuais e
+            interativos que transformam o aprendizado das emoções, do
+            autocontrole e das rotinas diárias em momentos leves e
+            significativos!
           </p>
 
-          <div class="combo__media">
-            <img
+          <div class="tools">
+            <article class="tool reveal">
+              <div class="tool__media tool__media--full">
+                <img
+                  width="826"
+                  height="900"
+                  src="assets/img/expressoes-card-600.webp"
+                  srcset="
+                    assets/img/expressoes-card-400.webp 400w,
+                    assets/img/expressoes-card-600.webp 600w,
+                    assets/img/expressoes-card-680.webp 680w
+                  "
+                  sizes="340px"
+                  alt="Jogo das Expressões: recorte os rostinhos, escolha olhos e bocas e monte diferentes expressões"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="tool__name">
+                <strong>😊 Jogo das Expressões:</strong> Montando Emoções no
+                Rosto
+              </h3>
+              <p>
+                A criança combina peças de olhos e bocas para montar expressões
+                e descobre como cada emoção aparece no rosto. Desenvolve
+                empatia, observação e comunicação.
+              </p>
+            </article>
+
+            <article class="tool reveal">
+              <div class="tool__media">
+                <img
+                  width="900"
+                  height="895"
+                  src="assets/img/tapa-certo-card-600.webp"
+                  srcset="
+                    assets/img/tapa-certo-card-400.webp 400w,
+                    assets/img/tapa-certo-card-600.webp 600w,
+                    assets/img/tapa-certo-card-680.webp 680w
+                  "
+                  sizes="340px"
+                  alt="Tapa Certo das Emoções: jogo com cartas redondas para identificar emoções"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="tool__name">
+                <strong>✋ Tapa Certo das Emoções:</strong> Identificando
+                Sentimentos
+              </h3>
+              <p>
+                Jogo rápido e divertido para identificar e nomear emoções, das
+                básicas às mais complexas, como ciúme, culpa, vergonha e
+                saudade. Quem bater primeiro na carta certa ganha!
+              </p>
+            </article>
+
+            <article class="tool reveal">
+              <div class="tool__media">
+                <img
+                  width="897"
+                  height="900"
+                  src="assets/img/semaforo-card-600.webp"
+                  srcset="
+                    assets/img/semaforo-card-400.webp 400w,
+                    assets/img/semaforo-card-600.webp 600w,
+                    assets/img/semaforo-card-680.webp 680w
+                  "
+                  sizes="340px"
+                  alt="Semáforo das Emoções: atividade de velcro para ajudar crianças com TDAH a lidar com o impulso"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="tool__name">
+                <strong>🚦 Semáforo das Emoções:</strong> Ensinando Autocontrole
+              </h3>
+              <p>
+                Atividade de velcro para lidar com o impulso. A criança lê a
+                situação e decide em que cor ficaria: parar, pensar ou agir.
+                Ideal para crianças com TDAH.
+              </p>
+            </article>
+
+            <article class="tool reveal">
+              <div class="tool__media tool__media--full">
+                <img
+                  width="900"
+                  height="821"
+                  src="assets/img/higiene-masculino-600.webp"
+                  srcset="
+                    assets/img/higiene-masculino-400.webp 400w,
+                    assets/img/higiene-masculino-600.webp 600w,
+                    assets/img/higiene-masculino-680.webp 680w
+                  "
+                  sizes="340px"
+                  alt="Meu Mundinho da Higiene versão masculina com 6 atividades de velcro"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="tool__name">
+                <strong>🚿 Mundinho da Higiene:</strong> Versão Masculina
+              </h3>
+              <p>
+                6 atividades de velcro com o passo a passo de ir ao banheiro,
+                tomar banho, lavar o cabelo, escovar os dentes, lavar as mãos e
+                se vestir sozinho.
+              </p>
+            </article>
+
+            <article class="tool reveal">
+              <div class="tool__media">
+                <img
+                  width="900"
+                  height="900"
+                  src="assets/img/higiene-passo-rosa-600.webp"
+                  srcset="
+                    assets/img/higiene-passo-rosa-400.webp 400w,
+                    assets/img/higiene-passo-rosa-600.webp 600w,
+                    assets/img/higiene-passo-rosa-680.webp 680w
+                  "
+                  sizes="340px"
+                  alt="Meu Mundinho da Higiene versão feminina"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="tool__name">
+                <strong>🎀 Mundinho da Higiene:</strong> Versão Feminina
+              </h3>
+              <p>
+                As mesmas 6 rotinas com uma personagem menina, para que cada
+                criança se identifique. Rotina visual clara que estimula
+                autonomia, excelente para crianças autistas.
+              </p>
+            </article>
+          </div>
+
+          <div class="center">
+            <a
+              href="https://pay.monetizze.com.br/KKF472927"
+              class="btn btn--primary"
+              data-checkout
+              >👉 QUERO TER ACESSO AGORA MESMO!</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BENEFÍCIOS ============ -->
+      <section class="section section--soft" id="beneficios">
+        <div class="container">
+          <span class="eyebrow">✅ Benefícios do combo</span>
+          <h2 class="section__title">O que esse kit desenvolve na criança</h2>
+          <div class="benefits">
+            <div class="benefit reveal">
+              <span class="benefit__icon bg-purple">🧠</span>
+              <h3>Inteligência emocional</h3>
+              <p>
+                Reconhecer, nomear e entender as próprias emoções e as dos
+                outros.
+              </p>
+            </div>
+            <div class="benefit reveal">
+              <span class="benefit__icon bg-yellow">🚦</span>
+              <h3>Autocontrole e regulação</h3>
+              <p>
+                Aprender a parar, pensar e escolher como agir diante do impulso.
+              </p>
+            </div>
+            <div class="benefit reveal">
+              <span class="benefit__icon bg-blue">⚙️</span>
+              <h3>Autonomia e independência</h3>
+              <p>
+                Realizar as rotinas diárias passo a passo, com cada vez menos
+                ajuda.
+              </p>
+            </div>
+            <div class="benefit reveal">
+              <span class="benefit__icon bg-pink">🤝</span>
+              <h3>Habilidades sociais</h3>
+              <p>
+                Empatia, comunicação e interação por meio de jogos em grupo.
+              </p>
+            </div>
+            <div class="benefit reveal">
+              <span class="benefit__icon bg-green">🏠</span>
+              <h3>Rotinas e vida diária</h3>
+              <p>
+                Rotinas visuais claras que trazem previsibilidade e segurança.
+              </p>
+            </div>
+            <div class="benefit reveal">
+              <span class="benefit__icon bg-orange">🧩</span>
+              <h3>Linguagem e atenção</h3>
+              <p>Ampliação de vocabulário, foco e participação ativa.</p>
+            </div>
+          </div>
+          <div class="center">
+            <a
+              href="https://pay.monetizze.com.br/KKF472927"
+              class="btn btn--primary"
+              data-checkout
+              >📦 QUERO OS BENEFÍCIOS DO COMBO!</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COMO FUNCIONA ============ -->
+      <section class="section section--purple" id="como-funciona">
+        <div class="container">
+          <span class="eyebrow eyebrow--light">🛠️ Como funciona</span>
+          <h2 class="section__title">Simples assim, em 3 passos</h2>
+          <div class="steps">
+            <div class="step reveal">
+              <span class="step__num">1</span>
+              <div class="step__icon">📩</div>
+              <h3>Receba</h3>
+              <p>
+                Logo após a confirmação do pagamento, você recebe no seu e-mail
+                o acesso a todos os arquivos em PDF.
+              </p>
+            </div>
+            <div class="step reveal">
+              <span class="step__num">2</span>
+              <div class="step__icon">🖨️</div>
+              <h3>Imprima</h3>
+              <p>
+                Imprima em papel couchê 180g ou em folha A4 comum e plastifique.
+                Depois é só recortar e colar o velcro.
+              </p>
+            </div>
+            <div class="step reveal">
+              <span class="step__num">3</span>
+              <div class="step__icon">🎉</div>
+              <h3>Aplique</h3>
+              <p>
+                Use em casa, em sala de aula ou nas sessões terapêuticas,
+                individualmente ou em grupo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PARA QUEM É ============ -->
+      <section class="section" id="para-quem">
+        <div class="container">
+          <span class="eyebrow">💜 Para quem é</span>
+          <h2 class="section__title">Ideal para quem cuida e ensina</h2>
+          <div class="audience">
+            <div class="audience__item">🎓<span>Professores</span></div>
+            <div class="audience__item">🧠<span>Psicólogos</span></div>
+            <div class="audience__item">📚<span>Psicopedagogos</span></div>
+            <div class="audience__item">
+              ✋<span>Terapeutas Ocupacionais</span>
+            </div>
+            <div class="audience__item">🗣️<span>Fonoaudiólogos</span></div>
+            <div class="audience__item">
+              🤝<span>Acompanhantes Terapêuticos (AT)</span>
+            </div>
+            <div class="audience__item">
+              👩‍👧<span>Mães, pais e cuidadores</span>
+            </div>
+          </div>
+          <div class="note">
+            <strong>Indicado para crianças</strong> em fase de desenvolvimento
+            emocional e de autonomia,
+            <strong>incluindo crianças com TEA e TDAH</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BÔNUS ============ -->
+      <section class="section" id="oferta">
+        <div class="container">
+          <div class="combo reveal">
+            <h2 class="combo__title">
+              🧠 SUPER COMBO <strong>Lapidando Emoções</strong>
+            </h2>
+
+            <div class="combo__media">
+              <img
                 width="1400"
                 height="933"
                 src="assets/img/super-combo-600.webp"
@@ -1155,235 +1738,236 @@ body.has-sticky .whatsapp-float { bottom: 96px; }
                 alt="Todos os recursos do Super Combo Lapidando Emoções e o bônus de atividades para colorir"
                 loading="lazy"
               />
-          </div>
-
-          <div class="combo__panel">
-            <ul class="combo__list">
-              <li>✅ Jogo das Expressões</li>
-              <li>✅ Tapa Certo das Emoções</li>
-              <li>✅ Semáforo das Emoções</li>
-              <li>✅ Meu Mundinho da Higiene (Masculino)</li>
-              <li>✅ Meu Mundinho da Higiene (Feminino)</li>
-              <li>✅ 12 Atividades de Velcro de Rotina</li>
-              <li>
-                ✅ <strong>BÔNUS:</strong> + de 100 Atividades para Colorir
-              </li>
-              <li>✅ Atividades de Pontilhado</li>
-            </ul>
-
-            <div class="combo__price">
-              <p class="combo__from">
-                <s>DE <span data-preco-de>R$ 97,00</span></s> POR APENAS
-              </p>
-              <p class="combo__value" data-preco>R$ 27,90</p>
-              <p class="combo__installments" data-parcelas>
-                ou até 6x de R$ 5,15 no cartão
-              </p>
             </div>
 
-            <a
-              href="https://pay.monetizze.com.br/KKF472927"
-              class="btn btn--buy btn--pulse"
-              data-checkout
-              >🧠 QUERO MEU SUPER COMBO!</a
-            >
+            <div class="combo__panel">
+              <ul class="combo__list">
+                <li>✅ Jogo das Expressões</li>
+                <li>✅ Tapa Certo das Emoções</li>
+                <li>✅ Semáforo das Emoções</li>
+                <li>✅ Termômetro Emocional</li>
+                <li>✅ Eu Já, Eu Nunca: Descobrindo Meu Mundo</li>
+                <li>✅ Meu Mundinho da Higiene (Masculino)</li>
+                <li>✅ Meu Mundinho da Higiene (Feminino)</li>
+                <li>✅ 12 Atividades de Velcro de Rotina</li>
+                <li>
+                  ✅ <strong>BÔNUS:</strong> + de 100 Atividades para Colorir
+                </li>
+                <li>✅ Atividades de Pontilhado</li>
+              </ul>
 
-            <!-- Bandeiras de pagamento -->
-            <ul class="pay-flags" aria-label="Formas de pagamento aceitas">
-              <li class="flag flag--pix" title="Pix">
-                <img
-                  src="assets/icons/pix.png"
-                  width="15"
-                  height="15"
-                  alt=""
-                  aria-hidden="true"
-                />pix
-              </li>
-              <li class="flag flag--visa" title="Visa">VISA</li>
-              <li class="flag flag--master" title="Mastercard">
-                <span></span><span></span>
-              </li>
-              <li class="flag flag--elo" title="Elo">elo</li>
-              <li class="flag flag--amex" title="American Express">AMEX</li>
-              <li class="flag flag--hiper" title="Hipercard">Hiper</li>
-              <li class="flag flag--boleto" title="Boleto">
-                <svg
-                  viewBox="0 0 20 12"
-                  width="18"
-                  height="11"
-                  aria-hidden="true"
-                >
+              <div class="combo__price">
+                <p class="combo__from">
+                  <s>DE <span data-preco-de>R$ 97,00</span></s> POR APENAS
+                </p>
+                <p class="combo__value" data-preco>R$ 27,90</p>
+                <p class="combo__installments" data-parcelas>
+                  ou até 6x de R$ 5,15 no cartão
+                </p>
+              </div>
+
+              <a
+                href="https://pay.monetizze.com.br/KKF472927"
+                class="btn btn--buy btn--pulse"
+                data-checkout
+                >🧠 QUERO MEU SUPER COMBO!</a
+              >
+
+              <!-- Bandeiras de pagamento -->
+              <ul class="pay-flags" aria-label="Formas de pagamento aceitas">
+                <li class="flag flag--pix" title="Pix">
+                  <img
+                    src="assets/icons/pix.png"
+                    width="15"
+                    height="15"
+                    alt=""
+                    aria-hidden="true"
+                  />pix
+                </li>
+                <li class="flag flag--visa" title="Visa">VISA</li>
+                <li class="flag flag--master" title="Mastercard">
+                  <span></span><span></span>
+                </li>
+                <li class="flag flag--elo" title="Elo">elo</li>
+                <li class="flag flag--amex" title="American Express">AMEX</li>
+                <li class="flag flag--hiper" title="Hipercard">Hiper</li>
+                <li class="flag flag--boleto" title="Boleto">
+                  <svg
+                    viewBox="0 0 20 12"
+                    width="18"
+                    height="11"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#222"
+                      d="M0 0h1.5v12H0zM3 0h1v12H3zM5.5 0h2v12h-2zM9 0h1v12H9zM11.5 0h1.5v12h-1.5zM14.5 0h1v12h-1zM17 0h3v12h-3z"
+                    />
+                  </svg>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Selos de confiança -->
+            <ul class="trust">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
-                    fill="#222"
-                    d="M0 0h1.5v12H0zM3 0h1v12H3zM5.5 0h2v12h-2zM9 0h1v12H9zM11.5 0h1.5v12h-1.5zM14.5 0h1v12h-1zM17 0h3v12h-3z"
+                    d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z"
+                    fill="#22c55e"
+                  />
+                  <rect
+                    x="8.5"
+                    y="10.5"
+                    width="7"
+                    height="6"
+                    rx="1"
+                    fill="#fff"
+                  />
+                  <path
+                    d="M10 10.5V9a2 2 0 0 1 4 0v1.5"
+                    stroke="#fff"
+                    stroke-width="1.6"
+                    fill="none"
                   />
                 </svg>
+                <span>Compra<br />segura</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="9" r="7" fill="#ffc83d" />
+                  <path d="m8 15-2 7 6-3 6 3-2-7" fill="#f59e0b" />
+                  <path
+                    d="m9 9 2 2 4-4"
+                    stroke="#fff"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Satisfação<br />garantida</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z"
+                    fill="#7b3fe4"
+                  />
+                  <path
+                    d="m8.5 12 2.5 2.5 4.5-5"
+                    stroke="#fff"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Privacidade<br />protegida</span>
               </li>
             </ul>
           </div>
-
-          <!-- Selos de confiança -->
-          <ul class="trust">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z"
-                  fill="#22c55e"
-                />
-                <rect
-                  x="8.5"
-                  y="10.5"
-                  width="7"
-                  height="6"
-                  rx="1"
-                  fill="#fff"
-                />
-                <path
-                  d="M10 10.5V9a2 2 0 0 1 4 0v1.5"
-                  stroke="#fff"
-                  stroke-width="1.6"
-                  fill="none"
-                />
-              </svg>
-              <span>Compra<br />segura</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="9" r="7" fill="#ffc83d" />
-                <path d="m8 15-2 7 6-3 6 3-2-7" fill="#f59e0b" />
-                <path
-                  d="m9 9 2 2 4-4"
-                  stroke="#fff"
-                  stroke-width="2"
-                  fill="none"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span>Satisfação<br />garantida</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z"
-                  fill="#7b3fe4"
-                />
-                <path
-                  d="m8.5 12 2.5 2.5 4.5-5"
-                  stroke="#fff"
-                  stroke-width="2"
-                  fill="none"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span>Privacidade<br />protegida</span>
-            </li>
-          </ul>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ GARANTIA ============ -->
-    <section class="section" id="garantia">
-      <div class="container guarantee reveal">
-        <div class="guarantee__seal">
-          <span class="guarantee__days">7</span>
-          <span class="guarantee__text">DIAS DE<br />GARANTIA</span>
+      <!-- ============ GARANTIA ============ -->
+      <section class="section" id="garantia">
+        <div class="container guarantee reveal">
+          <div class="guarantee__seal">
+            <span class="guarantee__days">7</span>
+            <span class="guarantee__text">DIAS DE<br />GARANTIA</span>
+          </div>
+          <div>
+            <h2 class="section__title section__title--left">
+              🚨 Nós assumimos os riscos!
+            </h2>
+            <p>
+              Você tem <strong>7 dias de garantia incondicional</strong>. Se por
+              qualquer motivo achar que o material não é para você, basta enviar
+              um e-mail e devolvemos <strong>100% do seu dinheiro</strong>, sem
+              perguntas e sem burocracia.
+            </p>
+          </div>
         </div>
-        <div>
-          <h2 class="section__title section__title--left">
-            🚨 Nós assumimos os riscos!
-          </h2>
-          <p>
-            Você tem <strong>7 dias de garantia incondicional</strong>. Se por
-            qualquer motivo achar que o material não é para você, basta enviar
-            um e-mail e devolvemos <strong>100% do seu dinheiro</strong>, sem
-            perguntas e sem burocracia.
-          </p>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section section--soft" id="faq">
+        <div class="container container--narrow">
+          <h2 class="section__title">Perguntas frequentes</h2>
+
+          <div class="faq">
+            <details>
+              <summary>Como vou receber o material?</summary>
+              <p>
+                Assim que o pagamento for confirmado, você recebe no e-mail
+                cadastrado o link de acesso aos arquivos em PDF. No Pix e no
+                cartão a liberação é imediata.
+              </p>
+            </details>
+            <details>
+              <summary>O material é físico ou digital?</summary>
+              <p>
+                É <strong>100% digital</strong> (PDF). Você imprime em casa, na
+                papelaria ou na gráfica, quantas vezes precisar.
+              </p>
+            </details>
+            <details>
+              <summary>Qual papel devo usar para imprimir?</summary>
+              <p>
+                Recomendamos papel couchê 180g para mais durabilidade, mas
+                também funciona em folha A4 comum. Plastificar deixa o material
+                mais resistente para uso terapêutico e escolar.
+              </p>
+            </details>
+            <details>
+              <summary>Por quanto tempo terei acesso?</summary>
+              <p>
+                O acesso é vitalício. Você baixa os arquivos e eles ficam com
+                você para sempre.
+              </p>
+            </details>
+            <details>
+              <summary>Serve para crianças com autismo (TEA) ou TDAH?</summary>
+              <p>
+                Sim! As rotinas visuais de higiene foram pensadas para crianças
+                autistas, e o Semáforo das Emoções trabalha a impulsividade,
+                muito presente no TDAH.
+              </p>
+            </details>
+            <details>
+              <summary>Posso usar nos atendimentos profissionais?</summary>
+              <p>
+                Sim. O kit é ideal para psicólogos, terapeutas ocupacionais,
+                fonoaudiólogos, psicopedagogos, ATs e professores, em
+                atendimentos individuais ou em grupo.
+              </p>
+            </details>
+            <details>
+              <summary>Não tenho experiência. Vou conseguir aplicar?</summary>
+              <p>
+                Com certeza! Os materiais são visuais e intuitivos, feitos para
+                serem fáceis de usar por famílias e profissionais.
+              </p>
+            </details>
+            <details>
+              <summary>E se eu não gostar?</summary>
+              <p>
+                Você tem 7 dias de garantia. É só enviar um e-mail e devolvemos
+                100% do valor.
+              </p>
+            </details>
+          </div>
+
+          <div class="center">
+            <a
+              href="https://pay.monetizze.com.br/KKF472927"
+              class="btn btn--primary"
+              data-checkout
+              >✅ QUERO MEU COMBO AGORA!</a
+            >
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="section section--soft" id="faq">
-      <div class="container container--narrow">
-        <h2 class="section__title">Perguntas frequentes</h2>
-
-        <div class="faq">
-          <details>
-            <summary>Como vou receber o material?</summary>
-            <p>
-              Assim que o pagamento for confirmado, você recebe no e-mail
-              cadastrado o link de acesso aos arquivos em PDF. No Pix e no
-              cartão a liberação é imediata.
-            </p>
-          </details>
-          <details>
-            <summary>O material é físico ou digital?</summary>
-            <p>
-              É <strong>100% digital</strong> (PDF). Você imprime em casa, na
-              papelaria ou na gráfica, quantas vezes precisar.
-            </p>
-          </details>
-          <details>
-            <summary>Qual papel devo usar para imprimir?</summary>
-            <p>
-              Recomendamos papel couchê 180g para mais durabilidade, mas também
-              funciona em folha A4 comum. Plastificar deixa o material mais
-              resistente para uso terapêutico e escolar.
-            </p>
-          </details>
-          <details>
-            <summary>Por quanto tempo terei acesso?</summary>
-            <p>
-              O acesso é vitalício. Você baixa os arquivos e eles ficam com você
-              para sempre.
-            </p>
-          </details>
-          <details>
-            <summary>Serve para crianças com autismo (TEA) ou TDAH?</summary>
-            <p>
-              Sim! As rotinas visuais de higiene foram pensadas para crianças
-              autistas, e o Semáforo das Emoções trabalha a impulsividade, muito
-              presente no TDAH.
-            </p>
-          </details>
-          <details>
-            <summary>Posso usar nos atendimentos profissionais?</summary>
-            <p>
-              Sim. O kit é ideal para psicólogos, terapeutas ocupacionais,
-              fonoaudiólogos, psicopedagogos, ATs e professores, em atendimentos
-              individuais ou em grupo.
-            </p>
-          </details>
-          <details>
-            <summary>Não tenho experiência. Vou conseguir aplicar?</summary>
-            <p>
-              Com certeza! Os materiais são visuais e intuitivos, feitos para
-              serem fáceis de usar por famílias e profissionais.
-            </p>
-          </details>
-          <details>
-            <summary>E se eu não gostar?</summary>
-            <p>
-              Você tem 7 dias de garantia. É só enviar um e-mail e devolvemos
-              100% do valor.
-            </p>
-          </details>
-        </div>
-
-        <div class="center">
-          <a
-            href="https://pay.monetizze.com.br/KKF472927"
-            class="btn btn--primary"
-            data-checkout
-            >✅ QUERO MEU COMBO AGORA!</a
-          >
-        </div>
-      </div>
-    </section>
-
+      </section>
     </main>
 
     <!-- ============ RODAPÉ ============ -->
