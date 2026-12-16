@@ -803,6 +803,58 @@
         border-radius: var(--radius-sm);
       }
 
+      /* ---------- Depoimentos (prints do WhatsApp) ----------
+         Celular: carrossel de arrastar para o lado.
+         Computador: grade em 3 colunas (os prints têm alturas diferentes). */
+      .testimonials {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 8px 4px 20px;
+        margin-top: 36px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .testimonials__item {
+        flex: 0 0 78%;
+        max-width: 340px;
+        scroll-snap-align: center;
+        margin: 0;
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        border: 2px solid var(--purple-soft);
+      }
+      .testimonials__item img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .testimonials__hint {
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      @media (min-width: 721px) {
+        .testimonials {
+          display: block;
+          columns: 3;
+          column-gap: 20px;
+          overflow: visible;
+          padding: 0;
+        }
+        .testimonials__item {
+          max-width: none;
+          break-inside: avoid;
+          margin-bottom: 20px;
+        }
+        .testimonials__hint {
+          display: none;
+        }
+      }
+
       /* ---------- Super Combo (empilhado, mobile-first) ---------- */
       .sr-only {
         position: absolute;
@@ -1711,6 +1763,65 @@
             emocional e de autonomia,
             <strong>incluindo crianças com TEA e TDAH</strong>.
           </div>
+        </div>
+      </section>
+
+      <!-- ============ DEPOIMENTOS ============ -->
+      <!-- Para adicionar/remover prints: coloque a imagem em
+           assets/img/depoimentos/ e copie/apague um bloco <figure>.
+           Lembre de apagar ou borrar nome e foto de quem enviou, se não
+           tiver autorização para mostrar. -->
+      <section class="section section--soft" id="depoimentos">
+        <div class="container">
+          <span class="eyebrow">💬 Depoimentos</span>
+          <h2 class="section__title">Confira depoimentos</h2>
+          <p class="section__lead">
+            Aprovado e recomendado por mães, professoras, psicólogas e
+            educadoras.
+          </p>
+          <div class="testimonials">
+            <figure class="testimonials__item">
+              <img
+                src="assets/img/depoimentos/depoimento-mae.webp"
+                alt="Depoimento no WhatsApp de uma mãe: recebeu o diagnóstico do filho e, graças aos recursos de vida diária, ele começou a reconhecer expressões e escovar os dentinhos"
+                width="680"
+                height="1478"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="testimonials__item">
+              <img
+                src="assets/img/depoimentos/depoimento-psicologa.webp"
+                alt="Depoimento no WhatsApp de uma psicóloga: os recursos têm salvado as sessões com crianças com TDAH e TEA e não precisar criar recursos do zero tem salvado os finais de semana"
+                width="680"
+                height="1475"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="testimonials__item">
+              <img
+                src="assets/img/depoimentos/depoimento-fono.webp"
+                alt="Depoimento no WhatsApp de uma fonoaudióloga: os recursos são maravilhosos e as sessões com crianças com TDAH mudaram completamente com o recurso para controle de impulsos"
+                width="680"
+                height="1475"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="testimonials__item">
+              <img
+                src="assets/img/depoimentos/depoimento-pedagoga.webp"
+                alt="Depoimento no WhatsApp de uma pedagoga: o semáforo das emoções é maravilhoso e as sessões com crianças autistas mudaram muito, trabalhando as emoções de um jeito mais lúdico e divertido"
+                width="680"
+                height="1476"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <p class="testimonials__hint">👉 Arraste para o lado para ver mais</p>
         </div>
       </section>
 
