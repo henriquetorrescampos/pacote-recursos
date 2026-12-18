@@ -673,11 +673,16 @@
       }
 
       /* ---------- Benefícios ---------- */
+      /* flex centralizado: com 5 cards, a última linha fica no meio em vez de sobrar um buraco */
       .benefits {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 24px;
         margin-top: 40px;
+      }
+      .benefits > .benefit {
+        flex: 0 1 calc((100% - 48px) / 3);
       }
       .benefit {
         background: var(--white);
@@ -1379,9 +1384,11 @@
 
       /* ---------- Responsivo ---------- */
       @media (max-width: 900px) {
-        .benefits,
         .steps {
           grid-template-columns: 1fr 1fr;
+        }
+        .benefits > .benefit {
+          flex-basis: calc((100% - 24px) / 2);
         }
         .steps {
           gap: 40px 24px;
@@ -1422,9 +1429,11 @@
         .tool p {
           font-size: 16px;
         }
-        .benefits,
         .steps {
           grid-template-columns: 1fr;
+        }
+        .benefits > .benefit {
+          flex-basis: 100%;
         }
         .guarantee {
           grid-template-columns: 1fr;
@@ -1728,11 +1737,6 @@
               <p>
                 Rotinas visuais claras que trazem previsibilidade e segurança.
               </p>
-            </div>
-            <div class="benefit reveal">
-              <span class="benefit__icon bg-orange">🧩</span>
-              <h3>Linguagem e atenção</h3>
-              <p>Ampliação de vocabulário, foco e participação ativa.</p>
             </div>
           </div>
           <div class="center">
