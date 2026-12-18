@@ -803,6 +803,92 @@
         border-radius: var(--radius-sm);
       }
 
+      /* ---------- Quem criou (Clínica Lapidar) ----------
+         Compacta: texto + números à esquerda, 2 fotos à direita.
+         No celular: texto, números e as 2 fotos lado a lado. */
+      .section--clinic {
+        padding: 56px 0;
+      }
+      .clinic {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .clinic .eyebrow {
+        text-align: left;
+      }
+      .clinic__text {
+        color: var(--text);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      .clinic__text strong {
+        color: var(--navy);
+      }
+      .clinic__stats {
+        display: flex;
+        gap: 12px;
+        margin: 22px 0 18px;
+        list-style: none;
+      }
+      .clinic__stats li {
+        flex: 1;
+        background: var(--white);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow);
+        padding: 12px 8px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.3;
+        color: var(--muted);
+      }
+      .clinic__stats strong {
+        display: block;
+        font-family: var(--font-title);
+        font-size: 26px;
+        line-height: 1.1;
+        color: var(--purple);
+      }
+      .clinic__insta {
+        font-weight: 800;
+        color: var(--purple);
+        text-decoration: none;
+      }
+      .clinic__insta:hover {
+        text-decoration: underline;
+      }
+      .clinic__photos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .clinic__photos img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow);
+      }
+      @media (max-width: 720px) {
+        .clinic {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .clinic .eyebrow,
+        .clinic__text {
+          text-align: center;
+        }
+        .clinic__text {
+          font-size: 16px;
+        }
+        .clinic__stats strong {
+          font-size: 22px;
+        }
+      }
+
       /* ---------- Depoimentos (prints do WhatsApp) ----------
          Celular: carrossel de arrastar para o lado.
          Computador: grade em 3 colunas (os prints têm alturas diferentes). */
@@ -1258,54 +1344,6 @@
         color: var(--green-dark);
       }
 
-      /* ---------- WhatsApp flutuante ---------- */
-      .whatsapp-float {
-        position: fixed;
-        right: 20px;
-        bottom: 24px;
-        z-index: 60;
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        background: #25d366;
-        color: var(--white);
-        display: grid;
-        place-items: center;
-        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
-        transition:
-          transform 0.2s ease,
-          bottom 0.3s ease;
-      }
-      .whatsapp-float:hover {
-        transform: scale(1.1);
-      }
-      .whatsapp-float::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        background: #25d366;
-        z-index: -1;
-        opacity: 0;
-      }
-      .anim .whatsapp-float::before {
-        animation: wa-ping 2s infinite;
-      }
-      @keyframes wa-ping {
-        0% {
-          transform: scale(1);
-          opacity: 0.6;
-        }
-        100% {
-          transform: scale(1.6);
-          opacity: 0;
-        }
-      }
-      /* no celular, sobe quando a barra de compra fixa aparece */
-      body.has-sticky .whatsapp-float {
-        bottom: 96px;
-      }
-
       /* ---------- Animação de entrada ---------- */
       .reveal {
         opacity: 0;
@@ -1325,8 +1363,7 @@
           transition: none;
         }
         .anim .btn--pulse,
-        .anim .scroll-hint,
-        .anim .whatsapp-float::before {
+        .anim .scroll-hint {
           animation: none;
         }
         html {
@@ -1644,8 +1681,7 @@
       <!-- ============ BENEFÍCIOS ============ -->
       <section class="section section--soft" id="beneficios">
         <div class="container">
-          <span class="eyebrow">✅ Benefícios do combo</span>
-          <h2 class="section__title">O que esse kit desenvolve na criança</h2>
+          <h2 class="eyebrow">✅ Benefícios do combo</h2>
           <div class="benefits">
             <div class="benefit reveal">
               <span class="benefit__icon bg-purple">🧠</span>
@@ -1704,8 +1740,7 @@
       <!-- ============ COMO FUNCIONA ============ -->
       <section class="section section--purple" id="como-funciona">
         <div class="container">
-          <span class="eyebrow eyebrow--light">🛠️ Como funciona</span>
-          <h2 class="section__title">Simples assim, em 3 passos</h2>
+          <h2 class="eyebrow eyebrow--light">🛠️ Como funciona</h2>
           <div class="steps">
             <div class="step reveal">
               <span class="step__num">1</span>
@@ -1741,8 +1776,7 @@
       <!-- ============ PARA QUEM É ============ -->
       <section class="section" id="para-quem">
         <div class="container">
-          <span class="eyebrow">💜 Para quem é</span>
-          <h2 class="section__title">Ideal para quem cuida e ensina</h2>
+          <h2 class="eyebrow">💜 Para quem é</h2>
           <div class="audience">
             <div class="audience__item">🎓<span>Professores</span></div>
             <div class="audience__item">🧠<span>Psicólogos</span></div>
@@ -1761,6 +1795,61 @@
         </div>
       </section>
 
+      <!-- ============ QUEM CRIOU (CLÍNICA LAPIDAR) ============ -->
+      <section class="section section--yellow section--clinic" id="clinica">
+        <div class="container clinic">
+          <div class="clinic__text">
+            <h2 class="eyebrow">🏥 Quem criou os recursos</h2>
+            <p>
+              Todos os recursos do combo foram criados na
+              <strong>Lapidar Clínica Multidisciplinar</strong>, em Senador
+              Canedo (GO), e são usados todos os dias nas sessões com as
+              crianças antes de chegarem até você.
+            </p>
+            <ul class="clinic__stats">
+              <li><strong>+200</strong>crianças atendidas</li>
+              <li><strong>+5.000</strong>atendimentos por mês</li>
+              <li><strong>3 anos</strong>de clínica</li>
+            </ul>
+            <a
+              class="clinic__insta"
+              href="https://www.instagram.com/lapidarclinicamulti/"
+              target="_blank"
+              rel="noopener"
+              >📷 Conheça a clínica no Instagram</a
+            >
+          </div>
+          <div class="clinic__photos">
+            <img
+              src="assets/img/clinica/clinica-fachada-400.webp"
+              srcset="
+                assets/img/clinica/clinica-fachada-400.webp 400w,
+                assets/img/clinica/clinica-fachada-800.webp 800w
+              "
+              sizes="(max-width: 720px) 45vw, 250px"
+              alt="Fachada da Lapidar Clínica Multidisciplinar em Senador Canedo, com o logo colorido e a entrada de vidro"
+              width="800"
+              height="534"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src="assets/img/clinica/clinica-recepcao-400.webp"
+              srcset="
+                assets/img/clinica/clinica-recepcao-400.webp 400w,
+                assets/img/clinica/clinica-recepcao-800.webp 800w
+              "
+              sizes="(max-width: 720px) 45vw, 250px"
+              alt="Recepção da Lapidar Clínica Multidisciplinar, com o logo da clínica na parede"
+              width="800"
+              height="534"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+
       <!-- ============ DEPOIMENTOS ============ -->
       <!-- Para adicionar/remover prints: coloque a imagem em
            assets/img/depoimentos/ e copie/apague um bloco <figure>.
@@ -1768,9 +1857,7 @@
            tiver autorização para mostrar. -->
       <section class="section section--soft" id="depoimentos">
         <div class="container">
-          <span class="eyebrow">💬 Depoimentos</span>
-          <h2 class="section__title">Confira depoimentos</h2>
-
+          <h2 class="eyebrow">💬 Depoimentos</h2>
           <div class="testimonials">
             <figure class="testimonials__item">
               <img
@@ -2088,27 +2175,6 @@
       >
     </div>
 
-    <!-- Botão flutuante do WhatsApp -->
-    <a
-      class="whatsapp-float"
-      href="https://wa.me/5562994341892?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Super%20Combo%20Lapidando%20Emo%C3%A7%C3%B5es."
-      target="_blank"
-      rel="noopener"
-      aria-label="Fale conosco pelo WhatsApp"
-    >
-      <svg
-        viewBox="0 0 32 32"
-        width="32"
-        height="32"
-        aria-hidden="true"
-        fill="currentColor"
-      >
-        <path
-          d="M16.004 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.71A12.95 12.95 0 0 0 16.004 29C23.18 29 29 23.18 29 16S23.18 3 16.004 3zm0 23.6c-2.03 0-4.02-.55-5.75-1.58l-.41-.25-3.96 1.02 1.06-3.86-.27-.4A10.56 10.56 0 0 1 5.4 16c0-5.85 4.76-10.6 10.6-10.6S26.6 10.15 26.6 16 21.85 26.6 16.004 26.6zm5.81-7.94c-.32-.16-1.88-.93-2.17-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"
-        />
-      </svg>
-    </a>
-
     <!-- Dados estruturados (Schema.org) para o Google.
        Ficam no fim da página para o topo do site carregar primeiro; o Google lê normalmente aqui.
        Mantenha "price" igual ao preço exibido na página (CONFIG em main.js). -->
@@ -2131,7 +2197,10 @@
             },
             "url": "https://recursosterapeuticos.com.br/",
             "logo": "https://recursosterapeuticos.com.br/assets/img/logo-lapidando.jpg",
-            "sameAs": ["https://www.instagram.com/lapidar.educacao/"]
+            "sameAs": [
+              "https://www.instagram.com/lapidar.educacao/",
+              "https://www.instagram.com/lapidarclinicamulti/"
+            ]
           },
           {
             "@type": "WebSite",
