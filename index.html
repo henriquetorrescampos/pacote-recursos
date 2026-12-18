@@ -900,6 +900,110 @@
         }
       }
 
+      /* ---------- Bônus exclusivos (capas) ----------
+         Celular: carrossel de arrastar (ocupa ~1 tela, não empurra a oferta).
+         Computador: 5 colunas (4 capas + card "e muito mais"). */
+      .bonus__lead {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto;
+        opacity: 0.95;
+      }
+      .bonus {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 8px 4px 16px;
+        margin-top: 28px;
+        list-style: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .bonus__item {
+        flex: 0 0 72%;
+        max-width: 300px;
+        scroll-snap-align: center;
+        position: relative;
+        background: var(--white);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        text-align: center;
+      }
+      .bonus__item img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        background: var(--white);
+      }
+      .bonus__tag {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: var(--yellow);
+        color: var(--navy);
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      }
+      .bonus__name {
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.25;
+        color: var(--navy);
+        padding: 10px 10px 12px;
+      }
+      .bonus__item--more {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 20px 16px;
+        background: var(--yellow);
+        color: var(--navy);
+      }
+      .bonus__more-icon {
+        font-size: 44px;
+        line-height: 1;
+      }
+      .bonus__more-title {
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 1.15;
+      }
+      .bonus__more-text {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .bonus__hint {
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.9;
+        margin-top: 4px;
+      }
+      @media (min-width: 721px) {
+        .bonus {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+          overflow: visible;
+          padding: 0;
+        }
+        .bonus__item {
+          max-width: none;
+        }
+        .bonus__hint {
+          display: none;
+        }
+      }
+
       /* ---------- Depoimentos (prints do WhatsApp) ----------
          Celular: carrossel de arrastar para o lado.
          Computador: grade em 3 colunas (os prints têm alturas diferentes). */
@@ -1904,6 +2008,88 @@
             </figure>
           </div>
           <p class="testimonials__hint">👉 Arraste para o lado para ver mais</p>
+        </div>
+      </section>
+
+      <!-- ============ BÔNUS EXCLUSIVOS (capas) ============ -->
+      <!-- Para adicionar um bônus: coloque a capa em assets/img/bonus/
+           e copie um bloco <li class="bonus__item">. O card amarelo
+           "E muito mais" fica sempre por último. -->
+      <section class="section section--purple" id="bonus">
+        <div class="container">
+          <h2 class="eyebrow eyebrow--light eyebrow--lg">🎁 Bônus exclusivos</h2>
+          <p class="bonus__lead">
+            Além dos recursos principais, você leva vários bônus. Estes são
+            só alguns deles 👇
+          </p>
+          <ul class="bonus">
+            <li class="bonus__item">
+              <span class="bonus__tag">🎁 BÔNUS</span>
+              <img
+                src="assets/img/bonus/bonus-vogais.webp"
+                alt="Capa do bônus Meu Caderno das Vogais, com as letras A, E, I, O, U sorridentes e crianças"
+                width="283"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="bonus__name">Meu Caderno das Vogais</p>
+            </li>
+            <li class="bonus__item">
+              <span class="bonus__tag">🎁 BÔNUS</span>
+              <img
+                src="assets/img/bonus/bonus-numeros.webp"
+                alt="Capa do bônus Modelagem dos Números: atividades com massinha para reconhecer, modelar e praticar os números"
+                width="566"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="bonus__name">Modelagem dos Números</p>
+            </li>
+            <li class="bonus__item">
+              <span class="bonus__tag">🎁 BÔNUS</span>
+              <img
+                src="assets/img/bonus/bonus-massinha.webp"
+                alt="Capa do bônus Modelando com Massinha: atividade para estimular a motricidade fina e a seletividade alimentar"
+                width="566"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="bonus__name">Modelando com Massinha</p>
+            </li>
+            <li class="bonus__item">
+              <span class="bonus__tag">🎁 BÔNUS</span>
+              <img
+                src="assets/img/bonus/bonus-detetives.webp"
+                alt="Capa do bônus Detetives da Atenção: atividades de busca visual para atenção, percepção visual, concentração e organização"
+                width="566"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="bonus__name">Detetives da Atenção</p>
+            </li>
+            <li class="bonus__item bonus__item--more">
+              <span class="bonus__more-icon" aria-hidden="true">✨</span>
+              <p class="bonus__more-title">E muito mais!</p>
+              <p class="bonus__more-text">
+                Tem muito mais bônus esperando por você dentro do combo.
+              </p>
+            </li>
+          </ul>
+          <p class="bonus__hint">
+            👉 Arraste para o lado: tem <strong>muito mais bônus</strong> no combo!
+          </p>
+          <div class="center">
+            <a
+              href="https://pay.monetizze.com.br/KKF472927"
+              class="btn btn--primary"
+              data-checkout
+              >🎁 QUERO O COMBO COM TODOS OS BÔNUS!</a
+            >
+          </div>
         </div>
       </section>
 
