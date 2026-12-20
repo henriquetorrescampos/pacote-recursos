@@ -15,7 +15,7 @@
         assets/img/capa-combo-1000.webp 1000w,
         assets/img/capa-combo-1200.webp 1200w
       "
-      imagesizes="(min-width: 721px) 616px, 328px"
+      imagesizes="(min-width: 721px) 616px, calc(100vw - 40px)"
       type="image/webp"
       fetchpriority="high"
     />
@@ -497,6 +497,24 @@
         }
         50% {
           transform: translateY(6px);
+        }
+      }
+
+      /* Celular: a arte da capa já traz o logo, então o logo do topo some
+         e o botão de compra sobe para a primeira tela. A arte ocupa a largura toda. */
+      @media (max-width: 720px) {
+        .hero__logo {
+          display: none;
+        }
+        .hero__title {
+          margin-top: 4px;
+        }
+        .hero__media,
+        .hero .btn {
+          max-width: none;
+        }
+        .hero__media {
+          margin: 14px 0 16px;
         }
       }
 
@@ -1611,7 +1629,7 @@
               assets/img/capa-combo-1000.webp 1000w,
               assets/img/capa-combo-1200.webp 1200w
             "
-            sizes="(min-width: 721px) 616px, 328px"
+            sizes="(min-width: 721px) 616px, calc(100vw - 40px)"
             alt="Super Combo Lapidando Emoções: mais de 200 atividades com jogos, rotinas visuais e atividades de velcro"
             width="1200"
             height="1310"
