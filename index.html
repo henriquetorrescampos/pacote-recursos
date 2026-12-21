@@ -1140,14 +1140,35 @@
       .combo__list {
         list-style: none;
         display: grid;
-        gap: 14px;
+        gap: 10px;
         margin: 0 0 24px;
         padding: 0;
+      }
+      /* Rótulo dos grupos da lista (Recursos / Bônus) com linha ao lado */
+      .combo__group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Poppins", var(--font-body);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #fff6c9;
+        margin-bottom: 12px;
+      }
+      .combo__group::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.6);
       }
       .combo__list li {
         font-family: "Poppins", var(--font-body);
         font-size: 17px;
         line-height: 1.35;
+        padding-left: 1.5em; /* 2ª linha alinhada ao texto, não ao ✅ */
+        text-indent: -1.5em;
       }
       .combo__price {
         text-align: center;
@@ -2118,36 +2139,55 @@
 
             <div class="combo__media">
               <img
-                width="1400"
-                height="933"
-                src="assets/img/super-combo-600.webp"
+                width="1254"
+                height="1254"
+                src="assets/img/combo-oferta-600.webp"
                 srcset="
-                  assets/img/super-combo-480.webp   480w,
-                  assets/img/super-combo-600.webp   600w,
-                  assets/img/super-combo-720.webp   720w,
-                  assets/img/super-combo-1000.webp 1000w,
-                  assets/img/super-combo.webp      1400w
+                  assets/img/combo-oferta-480.webp   480w,
+                  assets/img/combo-oferta-600.webp   600w,
+                  assets/img/combo-oferta-720.webp   720w,
+                  assets/img/combo-oferta-1000.webp 1000w,
+                  assets/img/combo-oferta-1254.webp 1254w
                 "
                 sizes="(min-width: 721px) 612px, calc(100vw - 48px)"
-                alt="Todos os recursos do Super Combo Lapidando Emoções e o bônus de atividades para colorir"
+                alt="Todos os recursos e bônus do Super Combo Lapidando Emoções: mais de 200 atividades"
                 loading="lazy"
               />
             </div>
 
             <div class="combo__panel">
+              <p class="combo__group">Recursos</p>
               <ul class="combo__list">
                 <li>✅ Jogo das Expressões</li>
-                <li>✅ Tapa Certo das Emoções</li>
                 <li>✅ Semáforo das Emoções</li>
+                <li>✅ Tapa Certo das Emoções</li>
                 <li>✅ Termômetro Emocional</li>
-                <li>✅ Eu Já, Eu Nunca: Descobrindo Meu Mundo</li>
-                <li>✅ Meu Mundinho da Higiene (Masculino)</li>
-                <li>✅ Meu Mundinho da Higiene (Feminino)</li>
-                <li>✅ 12 Atividades de Velcro de Rotina</li>
-                <li>
-                  ✅ <strong>BÔNUS:</strong> + de 100 Atividades para Colorir
-                </li>
-                <li>✅ Atividades de Pontilhado</li>
+                <li>✅ Eu Já, Eu Nunca (50 cards)</li>
+                <li>✅ Mundinho da Higiene (Feminino)</li>
+                <li>✅ Mundinho da Higiene (Masculino)</li>
+                <li>✅ Ensinando a Escovar os Dentes</li>
+                <li>✅ Vamos Escovar os Dentinhos</li>
+                <li>✅ Contornar os Itens de Higiene</li>
+                <li>✅ Massinha: Atividades de AVD</li>
+                <li>✅ Modelando Frutas com Massinha</li>
+                <li>✅ Modelagem dos Números</li>
+                <li>✅ Peças para Recortar</li>
+                <li>✅ Cada Forma no Seu Lugar</li>
+                <li>✅ Vamos Contornar as Palavrinhas</li>
+                <li>✅ Contornar Palavras + Colorir</li>
+                <li>✅ Ache as Diferenças e o Intruso</li>
+                <li>✅ O Que a Criança Está Fazendo?</li>
+              </ul>
+
+              <p class="combo__group">Bônus</p>
+              <ul class="combo__list">
+                <li>✅ Livro Minhas Emoções</li>
+                <li>✅ Livro Detetives das Emoções</li>
+                <li>✅ Meu Livrinho das Emoções</li>
+                <li>✅ Meu Caderno das Vogais</li>
+                <li>✅ Meu Caderno dos Números 1 a 20</li>
+                <li>✅ Livro Contornar as Palavras</li>
+                <li>✅ Livro Brincando com a Mente</li>
               </ul>
 
               <div class="combo__price">
