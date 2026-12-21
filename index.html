@@ -518,6 +518,14 @@
         }
       }
 
+      /* Celulares estreitos (Android 360px): botão da capa em uma linha só */
+      @media (max-width: 380px) {
+        .hero .btn {
+          font-size: 16px;
+          padding: 12px 10px;
+        }
+      }
+
       @media (min-width: 721px) {
         .hero {
           padding: 24px 0 36px;
@@ -1464,6 +1472,7 @@
         background: var(--white);
         padding: 12px 16px;
         box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+        padding-bottom: calc(12px + env(safe-area-inset-bottom)); /* iPhone: fica acima da barrinha de início */
         transform: translateY(110%);
         transition: transform 0.3s ease;
       }
@@ -2614,6 +2623,6 @@
       }
     </script>
 
-    <script src="assets/js/main.js?v=11" defer></script>
+    <script src="assets/js/main.js?v=12" defer></script>
   </body>
 </html>

@@ -38,9 +38,11 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach(el => el.classList.add('is-visible'));
 }
 
-/* ---------- CTA fixo (mobile): aparece depois do hero, some na oferta ---------- */
+/* ---------- CTA fixo (mobile): aparece sempre que o botão da capa não está na tela,
+   e some na oferta. Em celulares pequenos (o botão da capa fica abaixo da dobra)
+   a barra já aparece logo ao abrir a página. ---------- */
 const sticky = document.querySelector('.sticky-cta');
-const hero = document.querySelector('.hero');
+const hero = document.querySelector('.hero .btn') || document.querySelector('.hero');
 const offer = document.querySelector('#oferta');
 let pastHero = false;
 let atOffer = false;
@@ -50,7 +52,7 @@ const updateSticky = () => {
 };
 
 if ('IntersectionObserver' in window && sticky) {
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; updateSticky(); }).observe(hero);
+  new IntersectionObserver(([e]) => { pastHero = e.intersectionRatio < 1; updateSticky(); }, { threshold: [0, 1] }).observe(hero);
   new IntersectionObserver(([e]) => { atOffer = e.isIntersecting; updateSticky(); }, { threshold: 0.1 }).observe(offer);
 }
 
