@@ -7,16 +7,16 @@
     <link
       rel="preload"
       as="image"
-      href="assets/img/capa-combo-600.webp"
+      href="assets/img/capa-combo-600.avif"
       imagesrcset="
-        assets/img/capa-combo-480.webp   480w,
-        assets/img/capa-combo-600.webp   600w,
-        assets/img/capa-combo-720.webp   720w,
-        assets/img/capa-combo-1000.webp 1000w,
-        assets/img/capa-combo-1200.webp 1200w
+        assets/img/capa-combo-480.avif 480w,
+        assets/img/capa-combo-600.avif 600w,
+        assets/img/capa-combo-720.avif 720w,
+        assets/img/capa-combo-1000.avif 1000w,
+        assets/img/capa-combo-1200.avif 1200w
       "
       imagesizes="(min-width: 721px) 616px, calc(100vw - 40px)"
-      type="image/webp"
+      type="image/avif"
       fetchpriority="high"
     />
     <!-- Google Tag Manager (carregamento adiado)
@@ -400,6 +400,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+      }
+      .hero__inner > picture {
+        display: contents; /* o <img> do logo continua sendo o item do layout */
       }
       .hero__logo {
         width: 260px;
@@ -1614,19 +1617,27 @@
     <!-- ============ HERO ============ -->
     <header class="hero">
       <div class="container hero__inner">
-        <img
-          class="hero__logo"
-          src="assets/img/logo-lapidando-400.webp"
-          srcset="
-            assets/img/logo-lapidando-400.webp 400w,
-            assets/img/logo-lapidando-520.webp 520w,
-            assets/img/logo-lapidando-760.webp 760w
-          "
-          sizes="(min-width: 721px) 380px, 260px"
-          alt="Lapidando Emoções: Super Combo de Regulação Emocional"
-          width="800"
-          height="532"
-        />
+        <picture>
+          <!-- No celular o logo fica escondido (a arte da capa já traz o nome):
+               esta fonte de 1px evita baixar a imagem à toa -->
+          <source
+            media="(max-width: 720px)"
+            srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+          />
+          <img
+            class="hero__logo"
+            src="assets/img/logo-lapidando-400.webp"
+            srcset="
+              assets/img/logo-lapidando-400.webp 400w,
+              assets/img/logo-lapidando-520.webp 520w,
+              assets/img/logo-lapidando-760.webp 760w
+            "
+            sizes="(min-width: 721px) 380px, 260px"
+            alt="Lapidando Emoções: Super Combo de Regulação Emocional"
+            width="800"
+            height="532"
+          />
+        </picture>
 
         <h1 class="hero__title">
           Ensine <span class="hl hl--pink">emoções</span>,
@@ -1642,22 +1653,35 @@
         </p>
 
         <div class="hero__media">
-          <img
-            src="assets/img/capa-combo-600.webp"
-            srcset="
-              assets/img/capa-combo-480.webp   480w,
-              assets/img/capa-combo-600.webp   600w,
-              assets/img/capa-combo-720.webp   720w,
-              assets/img/capa-combo-1000.webp 1000w,
-              assets/img/capa-combo-1200.webp 1200w
-            "
-            sizes="(min-width: 721px) 616px, calc(100vw - 40px)"
-            alt="Super Combo Lapidando Emoções: mais de 200 atividades com jogos, rotinas visuais e atividades de velcro"
-            width="1200"
-            height="1310"
-            loading="eager"
-            fetchpriority="high"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcset="
+                assets/img/capa-combo-480.avif 480w,
+                assets/img/capa-combo-600.avif 600w,
+                assets/img/capa-combo-720.avif 720w,
+                assets/img/capa-combo-1000.avif 1000w,
+                assets/img/capa-combo-1200.avif 1200w
+              "
+              sizes="(min-width: 721px) 616px, calc(100vw - 40px)"
+            />
+            <img
+              src="assets/img/capa-combo-600.webp"
+              srcset="
+                assets/img/capa-combo-480.webp   480w,
+                assets/img/capa-combo-600.webp   600w,
+                assets/img/capa-combo-720.webp   720w,
+                assets/img/capa-combo-1000.webp 1000w,
+                assets/img/capa-combo-1200.webp 1200w
+              "
+              sizes="(min-width: 721px) 616px, calc(100vw - 40px)"
+              alt="Super Combo Lapidando Emoções: mais de 200 atividades com jogos, rotinas visuais e atividades de velcro"
+              width="1200"
+              height="1310"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
 
         <a
@@ -2147,21 +2171,34 @@
             </h2>
 
             <div class="combo__media">
-              <img
-                width="1254"
-                height="1254"
-                src="assets/img/combo-oferta-600.webp"
-                srcset="
-                  assets/img/combo-oferta-480.webp   480w,
-                  assets/img/combo-oferta-600.webp   600w,
-                  assets/img/combo-oferta-720.webp   720w,
-                  assets/img/combo-oferta-1000.webp 1000w,
-                  assets/img/combo-oferta-1254.webp 1254w
-                "
-                sizes="(min-width: 721px) 612px, calc(100vw - 48px)"
-                alt="Todos os recursos e bônus do Super Combo Lapidando Emoções: mais de 200 atividades"
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/combo-oferta-480.avif 480w,
+                    assets/img/combo-oferta-600.avif 600w,
+                    assets/img/combo-oferta-720.avif 720w,
+                    assets/img/combo-oferta-1000.avif 1000w,
+                    assets/img/combo-oferta-1254.avif 1254w
+                  "
+                  sizes="(min-width: 721px) 612px, calc(100vw - 48px)"
+                />
+                <img
+                  width="1254"
+                  height="1254"
+                  src="assets/img/combo-oferta-600.webp"
+                  srcset="
+                    assets/img/combo-oferta-480.webp   480w,
+                    assets/img/combo-oferta-600.webp   600w,
+                    assets/img/combo-oferta-720.webp   720w,
+                    assets/img/combo-oferta-1000.webp 1000w,
+                    assets/img/combo-oferta-1254.webp 1254w
+                  "
+                  sizes="(min-width: 721px) 612px, calc(100vw - 48px)"
+                  alt="Todos os recursos e bônus do Super Combo Lapidando Emoções: mais de 200 atividades"
+                  loading="lazy"
+                />
+              </picture>
             </div>
 
             <div class="combo__panel">
