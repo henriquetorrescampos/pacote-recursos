@@ -6,7 +6,7 @@ const CONFIG = {
   checkoutUrl: 'https://pay.monetizze.com.br/KKF472927',
 
   precoDe: 'R$ 97,00',        // valor "de" (riscado)
-  preco: 'R$ 47,90',          // valor final
+  preco: 'R$ 34,90',          // valor final
 };
 
 /* ---------- Aplica a configuração ---------- */
