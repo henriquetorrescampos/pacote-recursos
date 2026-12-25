@@ -809,30 +809,6 @@
         font-size: 16px;
       }
 
-      /* ---------- Público ---------- */
-      .audience {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 16px;
-        margin-top: 36px;
-      }
-      .audience__item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--white);
-        border: 2px solid var(--purple-soft);
-        border-radius: 999px;
-        padding: 12px 22px;
-        font-size: 24px;
-        box-shadow: var(--shadow);
-      }
-      .audience__item span {
-        font-size: 16px;
-        font-weight: 800;
-        color: var(--navy);
-      }
       .note {
         margin: 36px auto 0;
         max-width: 720px;
@@ -841,84 +817,6 @@
         border-left: 6px solid var(--purple);
         padding: 20px 24px;
         border-radius: var(--radius-sm);
-      }
-
-      /* ---------- Quem criou (Clínica Lapidar) ----------
-         Compacta: texto + números à esquerda, 2 fotos à direita.
-         No celular: texto, números e as 2 fotos lado a lado. */
-      .section--clinic {
-        padding: 56px 0;
-      }
-      .clinic {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-        align-items: center;
-      }
-      .clinic .eyebrow {
-        text-align: left;
-      }
-      .clinic__text {
-        color: var(--text);
-        font-size: 17px;
-        line-height: 1.6;
-      }
-      .clinic__text strong {
-        color: var(--navy);
-      }
-      .clinic__stats {
-        display: flex;
-        gap: 12px;
-        margin: 22px 0 0;
-        list-style: none;
-      }
-      .clinic__stats li {
-        flex: 1;
-        background: var(--white);
-        border-radius: var(--radius-sm);
-        box-shadow: var(--shadow);
-        padding: 12px 8px;
-        text-align: center;
-        font-size: 13px;
-        line-height: 1.3;
-        color: var(--muted);
-      }
-      .clinic__stats strong {
-        display: block;
-        font-family: var(--font-title);
-        font-size: 26px;
-        line-height: 1.1;
-        color: var(--purple);
-      }
-      .clinic__photos {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-      .clinic__photos img {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        border-radius: var(--radius-sm);
-        box-shadow: var(--shadow);
-      }
-      @media (max-width: 720px) {
-        .clinic {
-          grid-template-columns: 1fr;
-          gap: 24px;
-        }
-        .clinic .eyebrow,
-        .clinic__text {
-          text-align: center;
-        }
-        .clinic__text {
-          font-size: 16px;
-        }
-        .clinic__stats strong {
-          font-size: 22px;
-        }
       }
 
       /* ---------- Bônus exclusivos (capas) ----------
@@ -1962,76 +1860,6 @@
                 individualmente ou em grupo.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ PARA QUEM É ============ -->
-      <section class="section" id="para-quem">
-        <div class="container">
-          <h2 class="eyebrow eyebrow--lg">💜 Para quem é</h2>
-          <div class="audience">
-            <div class="audience__item">🎓<span>Professores</span></div>
-            <div class="audience__item">🧠<span>Psicólogos</span></div>
-            <div class="audience__item">📚<span>Psicopedagogos</span></div>
-            <div class="audience__item">
-              ✋<span>Terapeutas Ocupacionais</span>
-            </div>
-            <div class="audience__item">🗣️<span>Fonoaudiólogos</span></div>
-            <div class="audience__item">
-              🤝<span>Acompanhantes Terapêuticos (AT)</span>
-            </div>
-            <div class="audience__item">
-              👩‍👧<span>Mães, pais e cuidadores</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ QUEM CRIOU (CLÍNICA LAPIDAR) ============ -->
-      <section class="section section--yellow section--clinic" id="clinica">
-        <div class="container clinic">
-          <div class="clinic__text">
-            <h2 class="eyebrow eyebrow--lg">🏥 Quem criou os recursos</h2>
-            <p>
-              Todos os recursos do combo foram criados na
-              <strong>Lapidar Clínica Multidisciplinar</strong>, em Senador
-              Canedo (GO), e são usados todos os dias nas sessões com as
-              crianças antes de chegarem até você.
-            </p>
-            <ul class="clinic__stats">
-              <li><strong>+200</strong>crianças atendidas</li>
-              <li><strong>+5.000</strong>atendimentos por mês</li>
-              <li><strong>3 anos</strong>de clínica</li>
-            </ul>
-          </div>
-          <div class="clinic__photos">
-            <img
-              src="assets/img/clinica/clinica-fachada-400.webp"
-              srcset="
-                assets/img/clinica/clinica-fachada-400.webp 400w,
-                assets/img/clinica/clinica-fachada-800.webp 800w
-              "
-              sizes="(max-width: 720px) 45vw, 250px"
-              alt="Fachada da Lapidar Clínica Multidisciplinar em Senador Canedo, com o logo colorido e a entrada de vidro"
-              width="800"
-              height="534"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              src="assets/img/clinica/clinica-recepcao-400.webp"
-              srcset="
-                assets/img/clinica/clinica-recepcao-400.webp 400w,
-                assets/img/clinica/clinica-recepcao-800.webp 800w
-              "
-              sizes="(max-width: 720px) 45vw, 250px"
-              alt="Recepção da Lapidar Clínica Multidisciplinar, com o logo da clínica na parede"
-              width="800"
-              height="534"
-              loading="lazy"
-              decoding="async"
-            />
           </div>
         </div>
       </section>
